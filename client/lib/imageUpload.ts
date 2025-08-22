@@ -131,7 +131,7 @@ export async function deleteImageFromSupabase(
   bucketType: string = "images",
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    // Extract filename from URL
+    // Extract file path from URL
     const urlParts = imageUrl.split("/");
     const fileName = urlParts[urlParts.length - 1];
 
@@ -142,23 +142,29 @@ export async function deleteImageFromSupabase(
       };
     }
 
-    // Determine the correct bucket
+    // Determine the correct bucket and file path
     let bucketName: string;
+    let filePath: string;
+
     switch (bucketType) {
       case "customer_reviews":
         bucketName = "customer_reviews";
+        // For customer_reviews bucket, files are stored in images/ folder
+        filePath = `images/${fileName}`;
         break;
       case "hero":
       case "images":
       default:
         bucketName = "images";
+        // For images bucket, files are stored at root level
+        filePath = fileName;
         break;
     }
 
     // Delete from Supabase Storage
     const { error } = await supabase.storage
       .from(bucketName)
-      .remove([fileName]);
+      .remove([filePath]);
 
     if (error) {
       console.error("Supabase delete error:", error);
