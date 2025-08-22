@@ -59,7 +59,7 @@ export function SEOProvider({ children }: { children: ReactNode }) {
         if (error.code === "PGRST116" || error.code === "42P01") {
           console.info("SEO settings table not found, using default data");
         } else {
-          logError("Error loading SEO data:", error);
+          logDatabaseError("Error loading SEO data", error);
         }
         return;
       }
@@ -68,6 +68,7 @@ export function SEOProvider({ children }: { children: ReactNode }) {
         setSeoData({ ...defaultSEOData, ...data.content });
       }
     } catch (error) {
+      logDatabaseError("Catch block - SEO data error", error);
       console.info("Using default SEO data due to database connection issue");
     } finally {
       setIsLoading(false);
