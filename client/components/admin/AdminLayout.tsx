@@ -62,9 +62,9 @@ const adminSections = [
     color: "text-green-600",
   },
   {
-    id: "testimonials",
+    id: "customer-reviews",
     label: "Customer Reviews",
-    path: "/admin/testimonials",
+    path: "/admin/customer-reviews",
     icon: MessageSquare,
     color: "text-indigo-600",
   },
