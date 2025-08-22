@@ -174,7 +174,7 @@ export async function deleteImageFromSupabase(
       };
     }
 
-    console.log(`✅ Image deleted successfully from ${bucketName}:`, fileName);
+    console.log(`✅ Image deleted successfully from ${bucketName}:`, filePath);
 
     return {
       success: true,
