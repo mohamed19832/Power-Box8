@@ -104,6 +104,7 @@ export function ProductGalleryProvider({ children }: { children: ReactNode }) {
         setProductGalleryData(defaultProductGalleryData);
       }
     } catch (error) {
+      logDatabaseError("Catch block - product gallery error", error);
       console.info(
         "Using default product gallery data due to database connection issue",
       );
