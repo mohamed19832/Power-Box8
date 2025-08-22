@@ -46,25 +46,28 @@ export async function uploadImageToSupabase(
     const timestamp = Date.now();
     const randomString = Math.random().toString(36).substring(2, 15);
     const fileExtension = file.name.split(".").pop()?.toLowerCase() || "jpg";
-    const fileName = `${bucketType}-${timestamp}-${randomString}.${fileExtension}`;
 
-    // Determine the correct bucket based on bucketType
+    // Determine the correct bucket and path based on bucketType
     let bucketName: string;
+    let filePath: string;
+
     switch (bucketType) {
       case "customer_reviews":
         bucketName = "customer_reviews";
+        filePath = `images/${bucketType}-${timestamp}-${randomString}.${fileExtension}`;
         break;
       case "hero":
       case "images":
       default:
         bucketName = "images";
+        filePath = `${bucketType}-${timestamp}-${randomString}.${fileExtension}`;
         break;
     }
 
-    // Upload file to Supabase Storage
+    // Upload file to Supabase Storage with correct path
     const { data, error } = await supabase.storage
       .from(bucketName)
-      .upload(fileName, file, {
+      .upload(filePath, file, {
         cacheControl: "3600",
         upsert: false,
       });
