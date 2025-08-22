@@ -22,6 +22,7 @@ import Footer from "./pages/admin/Footer";
 import SEO from "./pages/admin/SEO";
 import Popups from "./pages/admin/Popups";
 import { SupabaseSetupTest } from "./components/SupabaseSetupTest";
+import { DatabaseDiagnostics } from "./components/DatabaseDiagnostics";
 
 const queryClient = new QueryClient();
 
