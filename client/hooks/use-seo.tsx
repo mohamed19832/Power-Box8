@@ -7,7 +7,7 @@ import {
 } from "react";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { supabase } from "@/lib/supabaseClient";
-import { logError } from "@/lib/error-utils";
+import { logDatabaseError } from "@/lib/error-handler";
 
 interface SEOData {
   meta_title: string;
