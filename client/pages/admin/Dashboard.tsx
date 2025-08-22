@@ -53,10 +53,10 @@ export default function Dashboard() {
     },
     {
       title: "Customer Reviews",
-      description: "Manage testimonials",
+      description: "Manage customer reviews",
       icon: MessageSquare,
       color: "from-indigo-500 to-indigo-600",
-      path: "/admin/testimonials",
+      path: "/admin/customer-reviews",
       priority: "medium",
     },
     {
