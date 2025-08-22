@@ -99,7 +99,7 @@ export function WhyChooseProvider({ children }: { children: ReactNode }) {
             "Why choose section table not found, using default data",
           );
         } else {
-          logError("Error loading why choose data:", error);
+          logDatabaseError("Error loading why choose data", error);
         }
         return;
       }
@@ -108,6 +108,7 @@ export function WhyChooseProvider({ children }: { children: ReactNode }) {
         setWhyChooseData({ ...defaultWhyChooseData, ...data.content });
       }
     } catch (error) {
+      logDatabaseError("Catch block - why choose data error", error);
       console.info(
         "Using default why choose data due to database connection issue",
       );
