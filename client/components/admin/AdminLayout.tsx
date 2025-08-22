@@ -103,6 +103,13 @@ const adminSections = [
     icon: Database,
     color: "text-emerald-600",
   },
+  {
+    id: "database-diagnostics",
+    label: "Database Diagnostics",
+    path: "/admin/database-diagnostics",
+    icon: Settings,
+    color: "text-red-600",
+  },
 ];
 
 export function AdminLayout() {
