@@ -123,6 +123,7 @@ export function TrustProvider({ children }: { children: ReactNode }) {
         setTrustData(defaultTrustData);
       }
     } catch (error) {
+      logDatabaseError("Catch block - trust data error", error);
       console.info("Using default trust data due to database connection issue");
       setTrustData(defaultTrustData);
     } finally {
