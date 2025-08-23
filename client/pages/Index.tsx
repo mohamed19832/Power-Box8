@@ -54,7 +54,7 @@ export default function Index() {
   const { trackViewContent, trackAddToCart } = useTracking();
 
   // Dynamic data from backend
-  const walmartUrl = heroData.walmart_url;
+  const walmartUrl = heroData.primary_cta_link;
   const productImages = productGalleryData.images?.map((img) => img.url) || [];
 
   const handleBuyClick = (location: string) => {
