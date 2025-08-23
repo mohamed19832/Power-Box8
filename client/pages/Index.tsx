@@ -88,7 +88,7 @@ export default function Index() {
     // Actually redirect to Walmart
     console.log("Proceeding to Walmart checkout");
     // Track add to cart / purchase intent
-    trackAddToCart("Nutritious Snack Box - 42 Count", heroData.sale_price);
+    trackAddToCart("Nutritious Snack Box - 42 Count", heroData.price);
     const link = document.createElement("a");
     link.href = walmartUrl;
     link.target = "_blank";
@@ -133,7 +133,7 @@ export default function Index() {
               {/* Left Column - Content */}
               <div>
                 <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 sm:mb-6 leading-tight">
-                  {heroData.title}
+                  {heroData.headline}
                 </h1>
 
                 {/* Rating */}
@@ -158,7 +158,7 @@ export default function Index() {
                 <div className="mb-6 sm:mb-8 p-4 sm:p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl border border-blue-200">
                   <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 mb-3 sm:mb-4">
                     <PricingDisplay
-                      salePrice={heroData.sale_price}
+                      salePrice={heroData.price}
                       size="lg"
                       className="[&>div:first-child]:flex-col sm:[&>div:first-child]:flex-row [&>div:first-child]:items-start sm:[&>div:first-child]:items-center [&>div:first-child]:gap-2 sm:[&>div:first-child]:gap-3"
                     />
@@ -245,8 +245,8 @@ export default function Index() {
                 >
                   <div className="backdrop-blur-xl bg-white/20 rounded-3xl p-8 shadow-2xl border border-white/30">
                     <img
-                      src={heroData.main_image}
-                      alt={heroData.title}
+                      src={heroData.background_image}
+                      alt={heroData.headline}
                       className="w-full h-auto rounded-2xl shadow-lg"
                       loading="eager"
                       width={800}
@@ -270,7 +270,7 @@ export default function Index() {
         >
           <div className="max-w-6xl mx-auto">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center text-gray-900 mb-8 sm:mb-12 lg:mb-16">
-              {whyChooseData.title}
+              {whyChooseData.section_title}
             </h2>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -455,7 +455,7 @@ export default function Index() {
         >
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl sm:text-4xl font-bold text-center text-gray-900 mb-16">
-              {productGalleryData.title}
+              {productGalleryData.section_title}
             </h2>
 
             <div className="grid md:grid-cols-3 gap-8">
@@ -537,7 +537,7 @@ export default function Index() {
                 transition={{ duration: 0.8, delay: 0.6 }}
                 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-4 leading-tight"
               >
-                {offerPricingData.title}
+                {offerPricingData.section_title}
               </motion.h2>
 
               <motion.p
@@ -583,7 +583,7 @@ export default function Index() {
                   {/* Price at Top */}
                   <div className="text-center mb-6">
                     <PricingDisplay
-                      salePrice={offerPricingData.sale_price}
+                      salePrice={offerPricingData.current_price}
                       size="lg"
                       className="[&>div:first-child>span:last-child]:text-4xl sm:[&>div:first-child>span:last-child]:text-5xl [&>div:first-child>span:last-child]:font-bold [&>div:first-child>span:last-child]:text-green-600"
                     />
@@ -738,7 +738,7 @@ export default function Index() {
           __html: JSON.stringify({
             "@context": "https://schema.org/",
             "@type": "Product",
-            name: heroData.title,
+            name: heroData.headline,
             brand: {
               "@type": "Brand",
               name: "Gift-A-Snack",
@@ -758,7 +758,7 @@ export default function Index() {
               "@type": "Offer",
               url: walmartUrl,
               priceCurrency: "USD",
-              price: heroData.sale_price.toString(),
+              price: heroData.price.toString(),
               availability: "https://schema.org/InStock",
               seller: {
                 "@type": "Organization",
