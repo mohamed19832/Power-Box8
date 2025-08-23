@@ -369,10 +369,10 @@ export default function Index() {
                     </div>
                   </div>
                   <h3 className="text-xl font-bold mb-2">
-                    {trustData.walmart_info.text}
+                    {trustData.trust_elements?.[1]?.title || "Official Walmart Seller"}
                   </h3>
                   <p className="text-blue-100">
-                    {trustData.walmart_info.subtext}
+                    {trustData.trust_elements?.[1]?.description || "Secure checkout and fast delivery"}
                   </p>
                 </div>
 
@@ -380,7 +380,7 @@ export default function Index() {
                 <div className="text-center">
                   <div className="bg-white/20 backdrop-blur rounded-xl p-6">
                     <h3 className="text-2xl font-bold mb-2">
-                      {trustData.seller_info.name}
+                      {trustData.trust_elements?.[0]?.title || "Pro Seller"}
                     </h3>
                     <div className="flex items-center justify-center gap-2 mb-2">
                       <div className="flex">
@@ -412,7 +412,7 @@ export default function Index() {
                       </div>
                     </div>
                     <p className="text-blue-100">
-                      from {trustData.seller_info.reviews_count} reviews
+                      from {trustData.trust_elements?.[0]?.reviews_count || 570} reviews
                     </p>
                   </div>
                 </div>
