@@ -726,6 +726,9 @@ export default function Index() {
           onClose={handleCloseExitIntent}
           onSubscribe={handleSubscribe}
         />
+
+        {/* Database Connectivity Check */}
+        <DatabaseConnectivityCheck />
       </div>
 
       {/* Enhanced Structured Data */}
