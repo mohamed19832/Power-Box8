@@ -423,9 +423,9 @@ export default function Index() {
                     <Shield className="h-8 w-8 text-white" />
                   </div>
                   <h3 className="text-xl font-bold mb-2">
-                    {trustData.guarantee.text}
+                    {trustData.guarantees?.[0]?.title || "Free 90-Day Returns"}
                   </h3>
-                  <p className="text-blue-100">{trustData.guarantee.subtext}</p>
+                  <p className="text-blue-100">{trustData.guarantees?.[0]?.description || "Shop with confidence - easy returns"}</p>
                 </div>
               </div>
 
