@@ -164,8 +164,8 @@ export default function CustomerReviews() {
         const tempUrl = URL.createObjectURL(file);
         handleReviewChange(index, "image", tempUrl);
 
-        // Upload using enhanced utility with customer_reviews bucket
-        const result = await uploadImageToSupabase(file, "customer_reviews");
+        // Upload using enhanced utility with reviews category for media_assets bucket
+        const result = await uploadImageToSupabase(file, "reviews");
 
         if (result.success && result.url) {
           // Update with actual Supabase URL
