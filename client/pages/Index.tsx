@@ -133,7 +133,7 @@ export default function Index() {
               {/* Left Column - Content */}
               <div>
                 <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 sm:mb-6 leading-tight">
-                  {heroData.headline}
+                  {heroData?.headline || 'Loading...'}
                 </h1>
 
                 {/* Rating */}
@@ -142,15 +142,15 @@ export default function Index() {
                     {[...Array(5)].map((_, i) => (
                       <Star
                         key={i}
-                        className={`h-4 w-4 sm:h-5 sm:w-5 ${i < Math.floor(heroData.rating) || (i === Math.floor(heroData.rating) && i < heroData.rating) ? "text-yellow-400 fill-current" : "text-gray-300"}`}
+                        className={`h-4 w-4 sm:h-5 sm:w-5 ${i < Math.floor(heroData?.rating || 0) || (i === Math.floor(heroData?.rating || 0) && i < (heroData?.rating || 0)) ? "text-yellow-400 fill-current" : "text-gray-300"}`}
                       />
                     ))}
                   </div>
                   <span className="text-base sm:text-lg font-semibold text-gray-700">
-                    {heroData.rating} ⭐
+                    {heroData?.rating || 0} ⭐
                   </span>
                   <span className="text-sm sm:text-base text-gray-600">
-                    from {heroData.reviews_count} reviews
+                    from {heroData?.reviews_count || 0} reviews
                   </span>
                 </div>
 
@@ -158,7 +158,7 @@ export default function Index() {
                 <div className="mb-6 sm:mb-8 p-4 sm:p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl border border-blue-200">
                   <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 mb-3 sm:mb-4">
                     <PricingDisplay
-                      salePrice={heroData.price}
+                      salePrice={heroData?.price || 0}
                       size="lg"
                       className="[&>div:first-child]:flex-col sm:[&>div:first-child]:flex-row [&>div:first-child]:items-start sm:[&>div:first-child]:items-center [&>div:first-child]:gap-2 sm:[&>div:first-child]:gap-3"
                     />
@@ -245,8 +245,8 @@ export default function Index() {
                 >
                   <div className="backdrop-blur-xl bg-white/20 rounded-3xl p-8 shadow-2xl border border-white/30">
                     <img
-                      src={heroData.background_image}
-                      alt={heroData.headline}
+                      src={heroData?.background_image || ''}
+                      alt={heroData?.headline || 'Product image'}
                       className="w-full h-auto rounded-2xl shadow-lg"
                       loading="eager"
                       width={800}
@@ -270,7 +270,7 @@ export default function Index() {
         >
           <div className="max-w-6xl mx-auto">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center text-gray-900 mb-8 sm:mb-12 lg:mb-16">
-              {whyChooseData.section_title}
+              {whyChooseData?.section_title || 'Why Choose Us'}
             </h2>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -455,7 +455,7 @@ export default function Index() {
         >
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl sm:text-4xl font-bold text-center text-gray-900 mb-16">
-              {productGalleryData.section_title}
+              {productGalleryData?.section_title || 'Product Gallery'}
             </h2>
 
             <div className="grid md:grid-cols-3 gap-8">
@@ -537,7 +537,7 @@ export default function Index() {
                 transition={{ duration: 0.8, delay: 0.6 }}
                 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-4 leading-tight"
               >
-                {offerPricingData.section_title}
+                {offerPricingData?.section_title || 'Special Offer'}
               </motion.h2>
 
               <motion.p
@@ -546,7 +546,7 @@ export default function Index() {
                 transition={{ duration: 0.8, delay: 0.8 }}
                 className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto"
               >
-                {offerPricingData.subtitle}
+                {offerPricingData?.subtitle || ''}
               </motion.p>
             </div>
 
@@ -583,7 +583,7 @@ export default function Index() {
                   {/* Price at Top */}
                   <div className="text-center mb-6">
                     <PricingDisplay
-                      salePrice={offerPricingData.current_price}
+                      salePrice={offerPricingData?.current_price || 0}
                       size="lg"
                       className="[&>div:first-child>span:last-child]:text-4xl sm:[&>div:first-child>span:last-child]:text-5xl [&>div:first-child>span:last-child]:font-bold [&>div:first-child>span:last-child]:text-green-600"
                     />
