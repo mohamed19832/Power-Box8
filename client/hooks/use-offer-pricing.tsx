@@ -162,7 +162,7 @@ export function OfferPricingProvider({ children }: { children: ReactNode }) {
 export function useOfferPricing() {
   const context = useContext(OfferPricingContext);
   if (context === undefined) {
-    throw new error("useOfferPricing must be used within a OfferPricingProvider");
+    throw new Error("useOfferPricing must be used within a OfferPricingProvider");
   }
   return context;
 }
