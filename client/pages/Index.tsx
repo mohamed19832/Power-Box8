@@ -55,7 +55,7 @@ export default function Index() {
 
   // Dynamic data from backend
   const walmartUrl = heroData.walmart_url;
-  const productImages = productGalleryData.images.map((img) => img.url);
+  const productImages = productGalleryData.images?.map((img) => img.url) || [];
 
   const handleBuyClick = (location: string) => {
     // Track conversion event and redirect directly
@@ -163,7 +163,7 @@ export default function Index() {
                       className="[&>div:first-child]:flex-col sm:[&>div:first-child]:flex-row [&>div:first-child]:items-start sm:[&>div:first-child]:items-center [&>div:first-child]:gap-2 sm:[&>div:first-child]:gap-3"
                     />
                     <div className="flex flex-col">
-                      {heroData.features.map((feature, index) => (
+                      {heroData.features?.map((feature, index) => (
                         <span
                           key={index}
                           className="text-xs sm:text-sm text-green-600 font-medium flex items-center gap-1"
@@ -274,7 +274,7 @@ export default function Index() {
             </h2>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {whyChooseData.benefits.map((benefit, index) => {
+              {whyChooseData.features?.map((benefit, index) => {
                 // Map benefit icons for backward compatibility
                 const iconMap = [Package, Gift, Zap, Users, Heart, BadgeCheck];
                 const IconComponent =
@@ -385,7 +385,7 @@ export default function Index() {
                     <div className="flex items-center justify-center gap-2 mb-2">
                       <div className="flex">
                         {[...Array(5)].map((_, i) => {
-                          const rating = trustData.seller_info.rating;
+                          const rating = trustData.trust_elements?.[0]?.rating || 0;
                           const isFullStar = i < Math.floor(rating);
                           const isPartialStar =
                             i === Math.floor(rating) && rating % 1 !== 0;
@@ -459,7 +459,7 @@ export default function Index() {
             </h2>
 
             <div className="grid md:grid-cols-3 gap-8">
-              {productGalleryData.images.map((image, index) => (
+              {productGalleryData.images?.map((image, index) => (
                 <motion.div
                   key={index}
                   whileHover={{ scale: 1.05 }}
@@ -591,7 +591,7 @@ export default function Index() {
 
                   {/* Benefits with Checkmarks */}
                   <div className="space-y-3">
-                    {offerPricingData.benefits.map((benefit, index) => (
+                    {offerPricingData.features?.map((benefit, index) => (
                       <div key={index} className="flex items-center gap-3">
                         <div className="bg-green-100 rounded-full p-1 flex-shrink-0">
                           <Check className="h-4 w-4 text-green-600" />
@@ -618,7 +618,7 @@ export default function Index() {
 
                 {/* Trust Bar */}
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-sm text-gray-600">
-                  {offerPricingData.trust_elements.map((element, index) => {
+                  {offerPricingData.trust_badges?.map((element, index) => {
                     const IconComponent =
                       element.icon === "Shield"
                         ? Shield
@@ -649,7 +649,7 @@ export default function Index() {
         <footer className="bg-slate-800 py-6 pb-20 sm:py-8 sm:pb-8">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6 md:gap-8">
-              {footerData.social_links.map((link, index) => {
+              {footerData.social_links?.map((link, index) => {
                 // Map social icons
                 const getIcon = (iconName: string) => {
                   switch (iconName) {
@@ -743,7 +743,7 @@ export default function Index() {
               "@type": "Brand",
               name: "Gift-A-Snack",
             },
-            image: productGalleryData.images.map((img) => img.url),
+            image: productGalleryData.images?.map((img) => img.url) || [],
             description:
               "Nutritious snack box with breakfast bars and delicious chips, perfect for all ages. Comes with attractive packaging and heartwarming greeting card.",
             sku: "GAS-42-NUTRITIOUS",
