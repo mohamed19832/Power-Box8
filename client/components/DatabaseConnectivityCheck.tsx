@@ -13,17 +13,17 @@ export function DatabaseConnectivityCheck() {
   const [status, setStatus] = useState<ConnectivityStatus>({
     isConnected: false,
     isLoading: true,
-    tableStatus: {}
+    tableStatus: {},
   });
 
   const checkConnectivity = async () => {
-    setStatus(prev => ({ ...prev, isLoading: true }));
+    setStatus((prev) => ({ ...prev, isLoading: true }));
 
     try {
       // Quick connectivity test
       const { data, error } = await supabase
-        .from('hero_section')
-        .select('id')
+        .from("hero_section")
+        .select("id")
         .limit(1);
 
       if (error) {
@@ -31,20 +31,20 @@ export function DatabaseConnectivityCheck() {
           isConnected: false,
           isLoading: false,
           error: error.message,
-          tableStatus: {}
+          tableStatus: {},
         });
         return;
       }
 
       // If basic connection works, check key tables
-      const tables = ['hero_section', 'customer_reviews', 'trust_section'];
+      const tables = ["hero_section", "customer_reviews", "trust_section"];
       const tableStatus: { [key: string]: boolean } = {};
 
       for (const table of tables) {
         try {
           const { error: tableError } = await supabase
             .from(table)
-            .select('id')
+            .select("id")
             .limit(1);
           tableStatus[table] = !tableError;
         } catch {
@@ -55,15 +55,14 @@ export function DatabaseConnectivityCheck() {
       setStatus({
         isConnected: true,
         isLoading: false,
-        tableStatus
+        tableStatus,
       });
-
     } catch (error) {
       setStatus({
         isConnected: false,
         isLoading: false,
-        error: error instanceof Error ? error.message : 'Connection failed',
-        tableStatus: {}
+        error: error instanceof Error ? error.message : "Connection failed",
+        tableStatus: {},
       });
     }
   };
@@ -89,18 +88,23 @@ export function DatabaseConnectivityCheck() {
         <div className="flex items-start gap-2 text-red-700">
           <WifiOff className="h-4 w-4 mt-0.5 flex-shrink-0" />
           <div>
-            <div className="text-sm font-medium">Database Connection Issues</div>
-            <div className="text-xs text-red-600 mt-1">
-              {status.error || 'Unable to connect to database'}
+            <div className="text-sm font-medium">
+              Database Connection Issues
             </div>
-            <button 
+            <div className="text-xs text-red-600 mt-1">
+              {status.error || "Unable to connect to database"}
+            </div>
+            <button
               onClick={checkConnectivity}
               className="text-xs text-red-800 underline mt-1 hover:no-underline"
             >
               Retry
             </button>
             <div className="text-xs text-red-600 mt-1">
-              Admin: <a href="/admin/database-diagnostics" className="underline">Run Diagnostics</a>
+              Admin:{" "}
+              <a href="/admin/database-diagnostics" className="underline">
+                Run Diagnostics
+              </a>
             </div>
           </div>
         </div>
@@ -108,8 +112,10 @@ export function DatabaseConnectivityCheck() {
     );
   }
 
-  const failedTables = Object.entries(status.tableStatus).filter(([, success]) => !success);
-  
+  const failedTables = Object.entries(status.tableStatus).filter(
+    ([, success]) => !success,
+  );
+
   if (failedTables.length > 0) {
     return (
       <div className="fixed bottom-4 right-4 bg-yellow-100 border border-yellow-300 rounded-lg p-3 shadow-lg max-w-sm">
@@ -120,14 +126,17 @@ export function DatabaseConnectivityCheck() {
             <div className="text-xs text-yellow-600 mt-1">
               {failedTables.length} table(s) not accessible
             </div>
-            <button 
+            <button
               onClick={checkConnectivity}
               className="text-xs text-yellow-800 underline mt-1 hover:no-underline"
             >
               Retry
             </button>
             <div className="text-xs text-yellow-600 mt-1">
-              Admin: <a href="/admin/database-diagnostics" className="underline">Run Diagnostics</a>
+              Admin:{" "}
+              <a href="/admin/database-diagnostics" className="underline">
+                Run Diagnostics
+              </a>
             </div>
           </div>
         </div>

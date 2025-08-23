@@ -7,18 +7,21 @@ This guide will help you set up the new unified backend system with a clean, fle
 ## ✅ **What's Been Updated**
 
 ### **🗄️ Database Structure**
+
 - **Single source of truth**: `backend.sql` replaces all old database files
 - **9 organized tables** with specific purposes and flexible JSONB fields
 - **Clean column structure** instead of single `content` column
 - **Proper RLS policies** with public read, authenticated write access
 
 ### **📦 Storage System**
+
 - **Unified bucket**: `media_assets` replaces all old buckets
 - **Organized folders**: `hero/`, `gallery/`, `reviews/`, `icons/`
 - **10MB file limit** with support for all image formats including SVG
 - **Smart path management** in upload utilities
 
 ### **🔧 Updated Components**
+
 - **All React hooks** updated to new table structure
 - **Image upload utility** updated for new bucket structure
 - **Admin components** configured for new data schema
@@ -33,6 +36,7 @@ This guide will help you set up the new unified backend system with a clean, fle
    - Clear any existing tables if needed
 
 2. **Run the unified setup script**
+
    ```sql
    -- Copy and paste the entire contents of backend.sql
    -- This will create all tables, storage bucket, and policies
@@ -46,6 +50,7 @@ This guide will help you set up the new unified backend system with a clean, fle
 ### **Step 2: Environment Variables**
 
 Ensure these are set in your environment:
+
 ```bash
 VITE_SUPABASE_URL=https://your-project.supabase.co
 VITE_SUPABASE_ANON_KEY=your-anon-key
@@ -71,17 +76,17 @@ SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
 
 ### **Tables Created**
 
-| Table | Purpose | Key Columns |
-|-------|---------|-------------|
-| `hero_section` | Homepage hero content | headline, description, background_image, CTAs, pricing |
-| `why_choose_section` | Feature benefits section | section_title, features (JSONB array) |
-| `trust_section` | Trust indicators | section_title, trust_elements, guarantees |
-| `product_gallery` | Product images | section_title, description, images (JSONB array) |
-| `offer_pricing` | Pricing and offers | current_price, original_price, features, CTAs |
-| `customer_reviews` | Customer testimonials | section_title, overall_rating, reviews (JSONB array) |
-| `seo_settings` | SEO and meta tags | meta_title, meta_description, og_*, twitter_*, schema_markup |
-| `footer` | Footer content | copyright_text, social_links, footer_links, contact_info |
-| `popups` | All popup content | popup_type, title, content, display_settings |
+| Table                | Purpose                  | Key Columns                                                   |
+| -------------------- | ------------------------ | ------------------------------------------------------------- |
+| `hero_section`       | Homepage hero content    | headline, description, background_image, CTAs, pricing        |
+| `why_choose_section` | Feature benefits section | section_title, features (JSONB array)                         |
+| `trust_section`      | Trust indicators         | section_title, trust_elements, guarantees                     |
+| `product_gallery`    | Product images           | section_title, description, images (JSONB array)              |
+| `offer_pricing`      | Pricing and offers       | current_price, original_price, features, CTAs                 |
+| `customer_reviews`   | Customer testimonials    | section_title, overall_rating, reviews (JSONB array)          |
+| `seo_settings`       | SEO and meta tags        | meta*title, meta_description, og*_, twitter\__, schema_markup |
+| `footer`             | Footer content           | copyright_text, social_links, footer_links, contact_info      |
+| `popups`             | All popup content        | popup_type, title, content, display_settings                  |
 
 ### **Storage Structure**
 
@@ -96,6 +101,7 @@ media_assets/
 ## 🔧 **Admin Panel Features**
 
 ### **Customer Reviews** (`/admin/customer-reviews`)
+
 - **6 independent review cards** with image upload
 - **Reviews category** - images saved to `media_assets/reviews/`
 - **Star ratings** with visual feedback
@@ -103,6 +109,7 @@ media_assets/
 - **Real-time preview** of changes
 
 ### **Image Upload System**
+
 - **Smart categorization** - automatically organizes by content type
 - **10MB file limit** supports all image formats
 - **Public URLs** generated automatically
@@ -111,18 +118,21 @@ media_assets/
 ## 🧪 **Testing Checklist**
 
 ### **Database Tests**
+
 - [ ] All 9 tables exist with data
 - [ ] RLS policies allow public read, authenticated write
 - [ ] `media_assets` bucket created with proper permissions
 - [ ] Real-time subscriptions working
 
-### **Frontend Tests**  
+### **Frontend Tests**
+
 - [ ] Homepage loads without errors
 - [ ] All sections display database content
 - [ ] No 404/406 errors in browser console
 - [ ] Images load correctly from new bucket
 
 ### **Admin Panel Tests**
+
 - [ ] Admin login works
 - [ ] Customer reviews panel loads
 - [ ] Image upload works to reviews folder
@@ -130,6 +140,7 @@ media_assets/
 - [ ] Real-time updates work between admin and frontend
 
 ### **Image Upload Tests**
+
 - [ ] Upload JPG, PNG, WebP images
 - [ ] Files saved to correct folder (reviews/)
 - [ ] Public URLs generated correctly
@@ -141,11 +152,12 @@ media_assets/
 ### **Common Issues**
 
 #### **Tables Missing or Empty**
+
 ```sql
 -- Check if tables exist and have data
-SELECT table_name, 
+SELECT table_name,
        (SELECT COUNT(*) FROM information_schema.tables WHERE table_name = t.table_name) as exists,
-       CASE WHEN table_name IN ('hero_section', 'why_choose_section', 'trust_section', 
+       CASE WHEN table_name IN ('hero_section', 'why_choose_section', 'trust_section',
                                 'product_gallery', 'offer_pricing', 'customer_reviews',
                                 'seo_settings', 'footer', 'popups')
             THEN 'Required'
@@ -157,17 +169,20 @@ FROM (VALUES ('hero_section'), ('why_choose_section'), ('trust_section'),
 ```
 
 #### **Storage Bucket Issues**
+
 - Check bucket exists: Supabase Dashboard → Storage
 - Verify bucket is public and has 10MB limit
 - Ensure RLS policies allow authenticated uploads
 
 #### **Image Upload Failures**
+
 - Verify file size < 10MB
 - Check file type is supported
 - Ensure bucket permissions are correct
 - Test with smaller image first
 
 #### **Admin Panel Not Loading**
+
 - Check authentication is working
 - Verify route `/admin/customer-reviews` exists
 - Check browser console for JavaScript errors
@@ -176,12 +191,14 @@ FROM (VALUES ('hero_section'), ('why_choose_section'), ('trust_section'),
 ## 📈 **Performance Notes**
 
 ### **Optimizations Applied**
+
 - **JSONB indexing** for fast queries on structured data
 - **Real-time subscriptions** only on active tables
 - **Image optimization** with WebP format support
 - **Lazy loading** for images in galleries
 
 ### **Monitoring**
+
 - Check browser network tab for slow queries
 - Monitor Supabase dashboard for database performance
 - Watch storage usage in media_assets bucket
@@ -189,11 +206,13 @@ FROM (VALUES ('hero_section'), ('why_choose_section'), ('trust_section'),
 ## 🔄 **Migration from Old System**
 
 ### **What Was Removed**
+
 - ❌ Old database files: `customer-reviews-storage-setup.sql`, `fix-406-database-issues.sql`, `supabase-setup-final.sql`
-- ❌ Old bucket references: `customer_reviews`, `images` 
+- ❌ Old bucket references: `customer_reviews`, `images`
 - ❌ Old table structure with single `content` JSONB column
 
 ### **What Was Added**
+
 - ✅ Unified `backend.sql` with complete setup
 - ✅ `media_assets` bucket with organized folders
 - ✅ Structured table columns for better data management
@@ -202,22 +221,26 @@ FROM (VALUES ('hero_section'), ('why_choose_section'), ('trust_section'),
 ## 🎯 **Success Criteria**
 
 ### **Backend Health**
+
 - ✅ All 9 tables exist with initial data
 - ✅ RLS policies configured correctly
 - ✅ Storage bucket accessible with proper structure
 
 ### **Frontend Functionality**
+
 - ✅ All page sections load database content
 - ✅ No 404, 406, or connection errors
 - ✅ Real-time updates work correctly
 
 ### **Admin System**
+
 - ✅ Admin panel fully functional
 - ✅ Image uploads work to correct folders
 - ✅ Data persistence after reload
 - ✅ User-friendly error handling
 
 ### **Content Management**
+
 - ✅ Client can edit all text content
 - ✅ Client can upload/manage all images
 - ✅ Client can modify all links and CTAs

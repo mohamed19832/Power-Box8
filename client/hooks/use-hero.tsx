@@ -30,17 +30,26 @@ interface HeroContextType {
 }
 
 const defaultHeroData: HeroData = {
-  headline: "Nutritious Snack Box with Breakfast Bars and Delicious Chips | Gift A Snack (42 Count)",
-  description: "Get your 42-count nutritious snack box with breakfast bars and delicious chips. Perfect for gifting, office sharing, or personal enjoyment.",
-  background_image: "https://cdn.builder.io/api/v1/image/assets%2F84282e2d620247d2b8d8845fda2c790e%2F79d471e5bc56457eb2c3b1c3eb6586ae?format=webp&width=800",
+  headline:
+    "Nutritious Snack Box with Breakfast Bars and Delicious Chips | Gift A Snack (42 Count)",
+  description:
+    "Get your 42-count nutritious snack box with breakfast bars and delicious chips. Perfect for gifting, office sharing, or personal enjoyment.",
+  background_image:
+    "https://cdn.builder.io/api/v1/image/assets%2F84282e2d620247d2b8d8845fda2c790e%2F79d471e5bc56457eb2c3b1c3eb6586ae?format=webp&width=800",
   primary_cta_text: "View Product Details",
-  primary_cta_link: "https://www.walmart.com/ip/Healthy-Snack-Box-Tasty-Nutrient-Rich-Variety-42-Count-by-Gift-A-Snack/14479818419",
+  primary_cta_link:
+    "https://www.walmart.com/ip/Healthy-Snack-Box-Tasty-Nutrient-Rich-Variety-42-Count-by-Gift-A-Snack/14479818419",
   secondary_cta_text: "Learn More About This Product",
   secondary_cta_link: "#features",
   price: 31.95,
   rating: 4.6,
   reviews_count: 23,
-  features: ["Fresh & high-quality snacks", "Walmart+ offer eligible", "Fast & reliable delivery", "Limited stock available"],
+  features: [
+    "Fresh & high-quality snacks",
+    "Walmart+ offer eligible",
+    "Fast & reliable delivery",
+    "Limited stock available",
+  ],
 };
 
 const HeroContext = createContext<HeroContextType | undefined>(undefined);
@@ -71,15 +80,22 @@ export function HeroProvider({ children }: { children: ReactNode }) {
         const mappedData: HeroData = {
           headline: data.headline || defaultHeroData.headline,
           description: data.description || defaultHeroData.description,
-          background_image: data.background_image || defaultHeroData.background_image,
-          primary_cta_text: data.primary_cta_text || defaultHeroData.primary_cta_text,
-          primary_cta_link: data.primary_cta_link || defaultHeroData.primary_cta_link,
-          secondary_cta_text: data.secondary_cta_text || defaultHeroData.secondary_cta_text,
-          secondary_cta_link: data.secondary_cta_link || defaultHeroData.secondary_cta_link,
+          background_image:
+            data.background_image || defaultHeroData.background_image,
+          primary_cta_text:
+            data.primary_cta_text || defaultHeroData.primary_cta_text,
+          primary_cta_link:
+            data.primary_cta_link || defaultHeroData.primary_cta_link,
+          secondary_cta_text:
+            data.secondary_cta_text || defaultHeroData.secondary_cta_text,
+          secondary_cta_link:
+            data.secondary_cta_link || defaultHeroData.secondary_cta_link,
           price: data.price || defaultHeroData.price,
           rating: data.rating || defaultHeroData.rating,
           reviews_count: data.reviews_count || defaultHeroData.reviews_count,
-          features: Array.isArray(data.features) ? data.features : defaultHeroData.features,
+          features: Array.isArray(data.features)
+            ? data.features
+            : defaultHeroData.features,
         };
         setHeroData(mappedData);
       } else {
@@ -108,15 +124,22 @@ export function HeroProvider({ children }: { children: ReactNode }) {
       const mappedData: HeroData = {
         headline: data.headline || defaultHeroData.headline,
         description: data.description || defaultHeroData.description,
-        background_image: data.background_image || defaultHeroData.background_image,
-        primary_cta_text: data.primary_cta_text || defaultHeroData.primary_cta_text,
-        primary_cta_link: data.primary_cta_link || defaultHeroData.primary_cta_link,
-        secondary_cta_text: data.secondary_cta_text || defaultHeroData.secondary_cta_text,
-        secondary_cta_link: data.secondary_cta_link || defaultHeroData.secondary_cta_link,
+        background_image:
+          data.background_image || defaultHeroData.background_image,
+        primary_cta_text:
+          data.primary_cta_text || defaultHeroData.primary_cta_text,
+        primary_cta_link:
+          data.primary_cta_link || defaultHeroData.primary_cta_link,
+        secondary_cta_text:
+          data.secondary_cta_text || defaultHeroData.secondary_cta_text,
+        secondary_cta_link:
+          data.secondary_cta_link || defaultHeroData.secondary_cta_link,
         price: data.price || defaultHeroData.price,
         rating: data.rating || defaultHeroData.rating,
         reviews_count: data.reviews_count || defaultHeroData.reviews_count,
-        features: Array.isArray(data.features) ? data.features : defaultHeroData.features,
+        features: Array.isArray(data.features)
+          ? data.features
+          : defaultHeroData.features,
       };
       setHeroData(mappedData);
     }

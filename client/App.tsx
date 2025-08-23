@@ -55,7 +55,10 @@ const App = () => (
                 <Route path="seo" element={<SEO />} />
                 <Route path="popups" element={<Popups />} />
                 <Route path="supabase-setup" element={<SupabaseSetupTest />} />
-                <Route path="database-diagnostics" element={<DatabaseDiagnostics />} />
+                <Route
+                  path="database-diagnostics"
+                  element={<DatabaseDiagnostics />}
+                />
               </Route>
 
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

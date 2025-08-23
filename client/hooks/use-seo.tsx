@@ -33,38 +33,46 @@ interface SEOContextType {
 }
 
 const defaultSEOData: SEOData = {
-  meta_title: "Nutritious Snack Box with Breakfast Bars and Delicious Chips | Gift A Snack (42 Count)",
-  meta_description: "Get your 42-count nutritious snack box with breakfast bars and delicious chips. Perfect for gifting, office sharing, or personal enjoyment. Fast delivery, high-quality snacks.",
-  meta_keywords: "snack box, breakfast bars, healthy snacks, gift box, nutritious snacks, office snacks, 42 count, delicious chips",
+  meta_title:
+    "Nutritious Snack Box with Breakfast Bars and Delicious Chips | Gift A Snack (42 Count)",
+  meta_description:
+    "Get your 42-count nutritious snack box with breakfast bars and delicious chips. Perfect for gifting, office sharing, or personal enjoyment. Fast delivery, high-quality snacks.",
+  meta_keywords:
+    "snack box, breakfast bars, healthy snacks, gift box, nutritious snacks, office snacks, 42 count, delicious chips",
   og_title: "Nutritious Snack Box - 42 Premium Snacks | Gift A Snack",
-  og_description: "Amazing variety of snacks! Perfect for office teams, college students, and gifts. Fresh & high-quality snacks with fast delivery.",
-  og_image: "https://cdn.builder.io/api/v1/image/assets%2F84282e2d620247d2b8d8845fda2c790e%2F79d471e5bc56457eb2c3b1c3eb6586ae?format=webp&width=1200",
+  og_description:
+    "Amazing variety of snacks! Perfect for office teams, college students, and gifts. Fresh & high-quality snacks with fast delivery.",
+  og_image:
+    "https://cdn.builder.io/api/v1/image/assets%2F84282e2d620247d2b8d8845fda2c790e%2F79d471e5bc56457eb2c3b1c3eb6586ae?format=webp&width=1200",
   og_url: "",
   twitter_card: "summary_large_image",
   twitter_title: "Nutritious Snack Box - 42 Premium Snacks",
-  twitter_description: "Amazing variety of snacks! Perfect for office teams, college students, and gifts.",
-  twitter_image: "https://cdn.builder.io/api/v1/image/assets%2F84282e2d620247d2b8d8845fda2c790e%2F79d471e5bc56457eb2c3b1c3eb6586ae?format=webp&width=1200",
+  twitter_description:
+    "Amazing variety of snacks! Perfect for office teams, college students, and gifts.",
+  twitter_image:
+    "https://cdn.builder.io/api/v1/image/assets%2F84282e2d620247d2b8d8845fda2c790e%2F79d471e5bc56457eb2c3b1c3eb6586ae?format=webp&width=1200",
   canonical_url: "",
   robots: "index, follow",
   schema_markup: {
     "@context": "https://schema.org/",
     "@type": "Product",
-    "name": "Nutritious Snack Box with Breakfast Bars and Delicious Chips",
-    "brand": {"@type": "Brand", "name": "Gift-A-Snack"},
-    "description": "42-count nutritious snack box with breakfast bars and delicious chips",
-    "sku": "GAS-42-NUTRITIOUS",
-    "aggregateRating": {
+    name: "Nutritious Snack Box with Breakfast Bars and Delicious Chips",
+    brand: { "@type": "Brand", name: "Gift-A-Snack" },
+    description:
+      "42-count nutritious snack box with breakfast bars and delicious chips",
+    sku: "GAS-42-NUTRITIOUS",
+    aggregateRating: {
       "@type": "AggregateRating",
-      "ratingValue": "4.6",
-      "reviewCount": "27"
+      ratingValue: "4.6",
+      reviewCount: "27",
     },
-    "offers": {
+    offers: {
       "@type": "Offer",
-      "priceCurrency": "USD",
-      "price": "31.95",
-      "availability": "https://schema.org/InStock"
-    }
-  }
+      priceCurrency: "USD",
+      price: "31.95",
+      availability: "https://schema.org/InStock",
+    },
+  },
 };
 
 const SEOContext = createContext<SEOContextType | undefined>(undefined);
@@ -94,7 +102,8 @@ export function SEOProvider({ children }: { children: ReactNode }) {
         // Map database data to our interface
         const mappedData: SEOData = {
           meta_title: data.meta_title || defaultSEOData.meta_title,
-          meta_description: data.meta_description || defaultSEOData.meta_description,
+          meta_description:
+            data.meta_description || defaultSEOData.meta_description,
           meta_keywords: data.meta_keywords || defaultSEOData.meta_keywords,
           og_title: data.og_title || defaultSEOData.og_title,
           og_description: data.og_description || defaultSEOData.og_description,
@@ -102,7 +111,8 @@ export function SEOProvider({ children }: { children: ReactNode }) {
           og_url: data.og_url || defaultSEOData.og_url,
           twitter_card: data.twitter_card || defaultSEOData.twitter_card,
           twitter_title: data.twitter_title || defaultSEOData.twitter_title,
-          twitter_description: data.twitter_description || defaultSEOData.twitter_description,
+          twitter_description:
+            data.twitter_description || defaultSEOData.twitter_description,
           twitter_image: data.twitter_image || defaultSEOData.twitter_image,
           canonical_url: data.canonical_url || defaultSEOData.canonical_url,
           robots: data.robots || defaultSEOData.robots,
@@ -144,15 +154,18 @@ export function SEOProvider({ children }: { children: ReactNode }) {
             const data = payload.new;
             const mappedData: SEOData = {
               meta_title: data.meta_title || defaultSEOData.meta_title,
-              meta_description: data.meta_description || defaultSEOData.meta_description,
+              meta_description:
+                data.meta_description || defaultSEOData.meta_description,
               meta_keywords: data.meta_keywords || defaultSEOData.meta_keywords,
               og_title: data.og_title || defaultSEOData.og_title,
-              og_description: data.og_description || defaultSEOData.og_description,
+              og_description:
+                data.og_description || defaultSEOData.og_description,
               og_image: data.og_image || defaultSEOData.og_image,
               og_url: data.og_url || defaultSEOData.og_url,
               twitter_card: data.twitter_card || defaultSEOData.twitter_card,
               twitter_title: data.twitter_title || defaultSEOData.twitter_title,
-              twitter_description: data.twitter_description || defaultSEOData.twitter_description,
+              twitter_description:
+                data.twitter_description || defaultSEOData.twitter_description,
               twitter_image: data.twitter_image || defaultSEOData.twitter_image,
               canonical_url: data.canonical_url || defaultSEOData.canonical_url,
               robots: data.robots || defaultSEOData.robots,
@@ -185,12 +198,17 @@ export function SEOProvider({ children }: { children: ReactNode }) {
           <meta property="og:description" content={seoData.og_description} />
           <meta property="og:image" content={seoData.og_image} />
           <meta property="og:type" content="website" />
-          {seoData.og_url && <meta property="og:url" content={seoData.og_url} />}
+          {seoData.og_url && (
+            <meta property="og:url" content={seoData.og_url} />
+          )}
 
           {/* Twitter Card Tags */}
           <meta name="twitter:card" content={seoData.twitter_card} />
           <meta name="twitter:title" content={seoData.twitter_title} />
-          <meta name="twitter:description" content={seoData.twitter_description} />
+          <meta
+            name="twitter:description"
+            content={seoData.twitter_description}
+          />
           <meta name="twitter:image" content={seoData.twitter_image} />
 
           {/* Canonical URL */}
@@ -199,7 +217,10 @@ export function SEOProvider({ children }: { children: ReactNode }) {
           )}
 
           {/* Additional SEO Tags */}
-          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+          <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+          />
           <meta httpEquiv="Content-Type" content="text/html; charset=utf-8" />
         </Helmet>
         {children}
@@ -233,8 +254,14 @@ export function useTracking() {
     trackEvent("AddToCart", { content_name: contentName, value });
   };
 
-  const trackViewContent = (contentName: string, contentType: string = "product") => {
-    trackEvent("ViewContent", { content_name: contentName, content_type: contentType });
+  const trackViewContent = (
+    contentName: string,
+    contentType: string = "product",
+  ) => {
+    trackEvent("ViewContent", {
+      content_name: contentName,
+      content_type: contentType,
+    });
   };
 
   return {

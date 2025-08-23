@@ -20,11 +20,11 @@ export async function uploadImageToSupabase(
     // Validate file type
     const allowedTypes = [
       "image/jpeg",
-      "image/jpg", 
+      "image/jpg",
       "image/png",
       "image/gif",
       "image/webp",
-      "image/svg+xml"
+      "image/svg+xml",
     ];
     if (!allowedTypes.includes(file.type)) {
       return {
@@ -47,13 +47,13 @@ export async function uploadImageToSupabase(
     const timestamp = Date.now();
     const randomString = Math.random().toString(36).substring(2, 15);
     const fileExtension = file.name.split(".").pop()?.toLowerCase() || "jpg";
-    
+
     // Validate category and set appropriate folder path
     const validCategories = ["hero", "gallery", "reviews", "icons"];
-    const folderCategory = validCategories.includes(category.toLowerCase()) 
-      ? category.toLowerCase() 
+    const folderCategory = validCategories.includes(category.toLowerCase())
+      ? category.toLowerCase()
       : "gallery";
-    
+
     const fileName = `${folderCategory}-${timestamp}-${randomString}.${fileExtension}`;
     const filePath = `${folderCategory}/${fileName}`;
 
@@ -137,10 +137,10 @@ export async function deleteImageFromSupabase(
 
     // Validate category and construct file path
     const validCategories = ["hero", "gallery", "reviews", "icons"];
-    const folderCategory = validCategories.includes(category.toLowerCase()) 
-      ? category.toLowerCase() 
+    const folderCategory = validCategories.includes(category.toLowerCase())
+      ? category.toLowerCase()
       : "gallery";
-    
+
     const filePath = `${folderCategory}/${fileName}`;
 
     // Delete from Supabase Storage
@@ -156,7 +156,10 @@ export async function deleteImageFromSupabase(
       };
     }
 
-    console.log(`✅ Image deleted successfully from media_assets/${folderCategory}:`, fileName);
+    console.log(
+      `✅ Image deleted successfully from media_assets/${folderCategory}:`,
+      fileName,
+    );
 
     return {
       success: true,
@@ -179,19 +182,19 @@ export async function deleteImageFromSupabase(
  * @returns Promise with list of image URLs
  */
 export async function listImagesInCategory(
-  category: string = "gallery"
+  category: string = "gallery",
 ): Promise<{ success: boolean; images?: string[]; error?: string }> {
   try {
     const validCategories = ["hero", "gallery", "reviews", "icons"];
-    const folderCategory = validCategories.includes(category.toLowerCase()) 
-      ? category.toLowerCase() 
+    const folderCategory = validCategories.includes(category.toLowerCase())
+      ? category.toLowerCase()
       : "gallery";
 
     const { data, error } = await supabase.storage
       .from("media_assets")
       .list(folderCategory, {
         limit: 100,
-        sortBy: { column: "created_at", order: "desc" }
+        sortBy: { column: "created_at", order: "desc" },
       });
 
     if (error) {
@@ -210,8 +213,8 @@ export async function listImagesInCategory(
 
     // Generate public URLs for all images
     const images = data
-      .filter(file => file.name && !file.name.includes('/')) // Only files, not folders
-      .map(file => {
+      .filter((file) => file.name && !file.name.includes("/")) // Only files, not folders
+      .map((file) => {
         const { data: urlData } = supabase.storage
           .from("media_assets")
           .getPublicUrl(`${folderCategory}/${file.name}`);

@@ -44,44 +44,47 @@ const defaultTrustData: TrustData = {
       description: "4.75 star rating with 570+ reviews",
       icon: "Star",
       rating: 4.75,
-      reviews_count: 570
+      reviews_count: 570,
     },
     {
       title: "Official Walmart Seller",
       description: "Secure checkout and fast delivery",
       icon: "BadgeCheck",
-      link: "https://walmart.com"
-    }
+      link: "https://walmart.com",
+    },
   ],
   guarantees: [
     {
       title: "Free 90-Day Returns",
       description: "Shop with confidence - easy returns",
-      icon: "Shield"
+      icon: "Shield",
     },
     {
       title: "Satisfaction Guaranteed",
       description: "100% money back guarantee",
-      icon: "CheckCircle"
-    }
+      icon: "CheckCircle",
+    },
   ],
-  certifications: []
+  certifications: [],
 };
 
 // Safe merge function that preserves nested object structure
-function safelyMergeTrustData(
-  defaultData: TrustData,
-  dbData: any,
-): TrustData {
+function safelyMergeTrustData(defaultData: TrustData, dbData: any): TrustData {
   if (!dbData || typeof dbData !== "object") {
     return defaultData;
   }
 
   return {
     section_title: dbData.section_title || defaultData.section_title,
-    trust_elements: Array.isArray(dbData.trust_elements) ? dbData.trust_elements : defaultData.trust_elements,
-    guarantees: Array.isArray(dbData.guarantees) ? dbData.guarantees : defaultData.guarantees,
-    certifications: Array.isArray(dbData.certifications) ? dbData.certifications : defaultData.certifications,
+    trust_elements: Array.isArray(dbData.trust_elements)
+      ? dbData.trust_elements
+      : defaultData.trust_elements,
+    guarantees: Array.isArray(dbData.guarantees)
+      ? dbData.guarantees
+      : defaultData.guarantees,
+    certifications: Array.isArray(dbData.certifications)
+      ? dbData.certifications
+      : defaultData.certifications,
   };
 }
 
@@ -129,9 +132,15 @@ export function TrustProvider({ children }: { children: ReactNode }) {
       // Safe update that preserves structure
       return {
         section_title: newData.section_title ?? prev.section_title,
-        trust_elements: Array.isArray(newData.trust_elements) ? newData.trust_elements : prev.trust_elements,
-        guarantees: Array.isArray(newData.guarantees) ? newData.guarantees : prev.guarantees,
-        certifications: Array.isArray(newData.certifications) ? newData.certifications : prev.certifications,
+        trust_elements: Array.isArray(newData.trust_elements)
+          ? newData.trust_elements
+          : prev.trust_elements,
+        guarantees: Array.isArray(newData.guarantees)
+          ? newData.guarantees
+          : prev.guarantees,
+        certifications: Array.isArray(newData.certifications)
+          ? newData.certifications
+          : prev.certifications,
       };
     });
   };
@@ -152,7 +161,10 @@ export function TrustProvider({ children }: { children: ReactNode }) {
         (payload) => {
           console.log("Trust section updated:", payload);
           if (payload.new) {
-            const mappedData = safelyMergeTrustData(defaultTrustData, payload.new);
+            const mappedData = safelyMergeTrustData(
+              defaultTrustData,
+              payload.new,
+            );
             setTrustData(mappedData);
           }
         },

@@ -133,7 +133,7 @@ export default function Index() {
               {/* Left Column - Content */}
               <div>
                 <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 sm:mb-6 leading-tight">
-                  {heroData?.headline || 'Loading...'}
+                  {heroData?.headline || "Loading..."}
                 </h1>
 
                 {/* Rating */}
@@ -245,8 +245,8 @@ export default function Index() {
                 >
                   <div className="backdrop-blur-xl bg-white/20 rounded-3xl p-8 shadow-2xl border border-white/30">
                     <img
-                      src={heroData?.background_image || ''}
-                      alt={heroData?.headline || 'Product image'}
+                      src={heroData?.background_image || ""}
+                      alt={heroData?.headline || "Product image"}
                       className="w-full h-auto rounded-2xl shadow-lg"
                       loading="eager"
                       width={800}
@@ -270,7 +270,7 @@ export default function Index() {
         >
           <div className="max-w-6xl mx-auto">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center text-gray-900 mb-8 sm:mb-12 lg:mb-16">
-              {whyChooseData?.section_title || 'Why Choose Us'}
+              {whyChooseData?.section_title || "Why Choose Us"}
             </h2>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -369,10 +369,12 @@ export default function Index() {
                     </div>
                   </div>
                   <h3 className="text-xl font-bold mb-2">
-                    {trustData.trust_elements?.[1]?.title || "Official Walmart Seller"}
+                    {trustData.trust_elements?.[1]?.title ||
+                      "Official Walmart Seller"}
                   </h3>
                   <p className="text-blue-100">
-                    {trustData.trust_elements?.[1]?.description || "Secure checkout and fast delivery"}
+                    {trustData.trust_elements?.[1]?.description ||
+                      "Secure checkout and fast delivery"}
                   </p>
                 </div>
 
@@ -385,7 +387,8 @@ export default function Index() {
                     <div className="flex items-center justify-center gap-2 mb-2">
                       <div className="flex">
                         {[...Array(5)].map((_, i) => {
-                          const rating = trustData.trust_elements?.[0]?.rating || 0;
+                          const rating =
+                            trustData.trust_elements?.[0]?.rating || 0;
                           const isFullStar = i < Math.floor(rating);
                           const isPartialStar =
                             i === Math.floor(rating) && rating % 1 !== 0;
@@ -412,7 +415,8 @@ export default function Index() {
                       </div>
                     </div>
                     <p className="text-blue-100">
-                      from {trustData.trust_elements?.[0]?.reviews_count || 570} reviews
+                      from {trustData.trust_elements?.[0]?.reviews_count || 570}{" "}
+                      reviews
                     </p>
                   </div>
                 </div>
@@ -425,7 +429,10 @@ export default function Index() {
                   <h3 className="text-xl font-bold mb-2">
                     {trustData.guarantees?.[0]?.title || "Free 90-Day Returns"}
                   </h3>
-                  <p className="text-blue-100">{trustData.guarantees?.[0]?.description || "Shop with confidence - easy returns"}</p>
+                  <p className="text-blue-100">
+                    {trustData.guarantees?.[0]?.description ||
+                      "Shop with confidence - easy returns"}
+                  </p>
                 </div>
               </div>
 
@@ -455,7 +462,7 @@ export default function Index() {
         >
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl sm:text-4xl font-bold text-center text-gray-900 mb-16">
-              {productGalleryData?.section_title || 'Product Gallery'}
+              {productGalleryData?.section_title || "Product Gallery"}
             </h2>
 
             <div className="grid md:grid-cols-3 gap-8">
@@ -537,7 +544,7 @@ export default function Index() {
                 transition={{ duration: 0.8, delay: 0.6 }}
                 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-4 leading-tight"
               >
-                {offerPricingData?.section_title || 'Special Offer'}
+                {offerPricingData?.section_title || "Special Offer"}
               </motion.h2>
 
               <motion.p
@@ -546,7 +553,7 @@ export default function Index() {
                 transition={{ duration: 0.8, delay: 0.8 }}
                 className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto"
               >
-                {offerPricingData?.subtitle || ''}
+                {offerPricingData?.subtitle || ""}
               </motion.p>
             </div>
 

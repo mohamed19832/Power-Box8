@@ -38,27 +38,33 @@ const defaultOfferPricingData: OfferPricingData = {
   current_price: 31.95,
   original_price: 42.99,
   discount_percentage: 25,
-  offer_image: "https://cdn.builder.io/api/v1/image/assets%2F84282e2d620247d2b8d8845fda2c790e%2F79d471e5bc56457eb2c3b1c3eb6586ae?format=webp&width=800",
+  offer_image:
+    "https://cdn.builder.io/api/v1/image/assets%2F84282e2d620247d2b8d8845fda2c790e%2F79d471e5bc56457eb2c3b1c3eb6586ae?format=webp&width=800",
   features: [
     "42 premium snacks included",
     "Fresh & high-quality snacks from top brands",
     "Perfect for gifting or office sharing",
     "Fast & reliable delivery nationwide",
-    "Greeting card included"
+    "Greeting card included",
   ],
   cta_text: "Get Your Snack Box Now",
-  cta_link: "https://www.walmart.com/ip/Healthy-Snack-Box-Tasty-Nutrient-Rich-Variety-42-Count-by-Gift-A-Snack/14479818419",
+  cta_link:
+    "https://www.walmart.com/ip/Healthy-Snack-Box-Tasty-Nutrient-Rich-Variety-42-Count-by-Gift-A-Snack/14479818419",
   trust_badges: [
     { icon: "Shield", text: "Secure Payment" },
     { icon: "Truck", text: "Fast Shipping" },
-    { icon: "BadgeCheck", text: "Satisfaction Guaranteed" }
-  ]
+    { icon: "BadgeCheck", text: "Satisfaction Guaranteed" },
+  ],
 };
 
-const OfferPricingContext = createContext<OfferPricingContextType | undefined>(undefined);
+const OfferPricingContext = createContext<OfferPricingContextType | undefined>(
+  undefined,
+);
 
 export function OfferPricingProvider({ children }: { children: ReactNode }) {
-  const [offerPricingData, setOfferPricingData] = useState<OfferPricingData>(defaultOfferPricingData);
+  const [offerPricingData, setOfferPricingData] = useState<OfferPricingData>(
+    defaultOfferPricingData,
+  );
   const [isLoading, setIsLoading] = useState(true);
 
   const loadOfferPricingData = async () => {
@@ -81,16 +87,25 @@ export function OfferPricingProvider({ children }: { children: ReactNode }) {
       if (data) {
         // Map database data to our interface
         const mappedData: OfferPricingData = {
-          section_title: data.section_title || defaultOfferPricingData.section_title,
+          section_title:
+            data.section_title || defaultOfferPricingData.section_title,
           subtitle: data.subtitle || defaultOfferPricingData.subtitle,
-          current_price: data.current_price || defaultOfferPricingData.current_price,
-          original_price: data.original_price || defaultOfferPricingData.original_price,
-          discount_percentage: data.discount_percentage || defaultOfferPricingData.discount_percentage,
+          current_price:
+            data.current_price || defaultOfferPricingData.current_price,
+          original_price:
+            data.original_price || defaultOfferPricingData.original_price,
+          discount_percentage:
+            data.discount_percentage ||
+            defaultOfferPricingData.discount_percentage,
           offer_image: data.offer_image || defaultOfferPricingData.offer_image,
-          features: Array.isArray(data.features) ? data.features : defaultOfferPricingData.features,
+          features: Array.isArray(data.features)
+            ? data.features
+            : defaultOfferPricingData.features,
           cta_text: data.cta_text || defaultOfferPricingData.cta_text,
           cta_link: data.cta_link || defaultOfferPricingData.cta_link,
-          trust_badges: Array.isArray(data.trust_badges) ? data.trust_badges : defaultOfferPricingData.trust_badges,
+          trust_badges: Array.isArray(data.trust_badges)
+            ? data.trust_badges
+            : defaultOfferPricingData.trust_badges,
         };
         setOfferPricingData(mappedData);
       } else {
@@ -98,7 +113,9 @@ export function OfferPricingProvider({ children }: { children: ReactNode }) {
       }
     } catch (error) {
       logDatabaseError("Catch block - offer pricing error", error);
-      console.info("Using default offer pricing data due to database connection issue");
+      console.info(
+        "Using default offer pricing data due to database connection issue",
+      );
       setOfferPricingData(defaultOfferPricingData);
     } finally {
       setIsLoading(false);
@@ -127,16 +144,26 @@ export function OfferPricingProvider({ children }: { children: ReactNode }) {
           if (payload.new) {
             const data = payload.new;
             const mappedData: OfferPricingData = {
-              section_title: data.section_title || defaultOfferPricingData.section_title,
+              section_title:
+                data.section_title || defaultOfferPricingData.section_title,
               subtitle: data.subtitle || defaultOfferPricingData.subtitle,
-              current_price: data.current_price || defaultOfferPricingData.current_price,
-              original_price: data.original_price || defaultOfferPricingData.original_price,
-              discount_percentage: data.discount_percentage || defaultOfferPricingData.discount_percentage,
-              offer_image: data.offer_image || defaultOfferPricingData.offer_image,
-              features: Array.isArray(data.features) ? data.features : defaultOfferPricingData.features,
+              current_price:
+                data.current_price || defaultOfferPricingData.current_price,
+              original_price:
+                data.original_price || defaultOfferPricingData.original_price,
+              discount_percentage:
+                data.discount_percentage ||
+                defaultOfferPricingData.discount_percentage,
+              offer_image:
+                data.offer_image || defaultOfferPricingData.offer_image,
+              features: Array.isArray(data.features)
+                ? data.features
+                : defaultOfferPricingData.features,
               cta_text: data.cta_text || defaultOfferPricingData.cta_text,
               cta_link: data.cta_link || defaultOfferPricingData.cta_link,
-              trust_badges: Array.isArray(data.trust_badges) ? data.trust_badges : defaultOfferPricingData.trust_badges,
+              trust_badges: Array.isArray(data.trust_badges)
+                ? data.trust_badges
+                : defaultOfferPricingData.trust_badges,
             };
             setOfferPricingData(mappedData);
           }
@@ -162,7 +189,9 @@ export function OfferPricingProvider({ children }: { children: ReactNode }) {
 export function useOfferPricing() {
   const context = useContext(OfferPricingContext);
   if (context === undefined) {
-    throw new Error("useOfferPricing must be used within a OfferPricingProvider");
+    throw new Error(
+      "useOfferPricing must be used within a OfferPricingProvider",
+    );
   }
   return context;
 }

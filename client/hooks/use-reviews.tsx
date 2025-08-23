@@ -39,56 +39,62 @@ const defaultReviewsData: ReviewsData = {
     {
       name: "Sarah M.",
       rating: 5,
-      comment: "Amazing variety! Perfect for our office team. Everyone loved the selection of snacks.",
+      comment:
+        "Amazing variety! Perfect for our office team. Everyone loved the selection of snacks.",
       date: "2 weeks ago",
       verified: true,
       image: "",
-      location: "New York, NY"
+      location: "New York, NY",
     },
     {
       name: "Mike D.",
       rating: 5,
-      comment: "Great gift idea! Sent this to my college son and he was thrilled with all the different snacks.",
+      comment:
+        "Great gift idea! Sent this to my college son and he was thrilled with all the different snacks.",
       date: "1 month ago",
       verified: true,
       image: "",
-      location: "California, CA"
+      location: "California, CA",
     },
     {
       name: "Lisa K.",
       rating: 4,
-      comment: "Good quality snacks and fast delivery. Would definitely order again.",
+      comment:
+        "Good quality snacks and fast delivery. Would definitely order again.",
       date: "3 weeks ago",
       verified: true,
       image: "",
-      location: "Texas, TX"
+      location: "Texas, TX",
     },
     {
       name: "James T.",
       rating: 5,
-      comment: "Excellent quality and presentation. The packaging is beautiful and the snacks are fresh and delicious.",
+      comment:
+        "Excellent quality and presentation. The packaging is beautiful and the snacks are fresh and delicious.",
       date: "1 week ago",
       verified: true,
       image: "",
-      location: "Florida, FL"
+      location: "Florida, FL",
     },
     {
       name: "Emily R.",
       rating: 5,
-      comment: "Perfect for our company break room! Everyone keeps asking where we got these amazing snacks.",
+      comment:
+        "Perfect for our company break room! Everyone keeps asking where we got these amazing snacks.",
       date: "5 days ago",
       verified: true,
       image: "",
-      location: "Illinois, IL"
+      location: "Illinois, IL",
     },
     {
       name: "David C.",
       rating: 4,
-      comment: "Great variety and fast shipping. My kids love the breakfast bars and I enjoy the healthier options.",
+      comment:
+        "Great variety and fast shipping. My kids love the breakfast bars and I enjoy the healthier options.",
       date: "4 days ago",
       verified: true,
       image: "",
-      location: "Washington, WA"
+      location: "Washington, WA",
     },
   ],
 };
@@ -104,16 +110,25 @@ function safelyMergeReviewsData(
 
   return {
     section_title: dbData.section_title || defaultData.section_title,
-    overall_rating: typeof dbData.overall_rating === "number" ? dbData.overall_rating : defaultData.overall_rating,
-    total_reviews: typeof dbData.total_reviews === "number" ? dbData.total_reviews : defaultData.total_reviews,
-    reviews: Array.isArray(dbData.reviews) ? dbData.reviews : defaultData.reviews,
+    overall_rating:
+      typeof dbData.overall_rating === "number"
+        ? dbData.overall_rating
+        : defaultData.overall_rating,
+    total_reviews:
+      typeof dbData.total_reviews === "number"
+        ? dbData.total_reviews
+        : defaultData.total_reviews,
+    reviews: Array.isArray(dbData.reviews)
+      ? dbData.reviews
+      : defaultData.reviews,
   };
 }
 
 const ReviewsContext = createContext<ReviewsContextType | undefined>(undefined);
 
 export function ReviewsProvider({ children }: { children: ReactNode }) {
-  const [reviewsData, setReviewsData] = useState<ReviewsData>(defaultReviewsData);
+  const [reviewsData, setReviewsData] =
+    useState<ReviewsData>(defaultReviewsData);
   const [isLoading, setIsLoading] = useState(true);
 
   const loadReviewsData = async () => {
@@ -142,7 +157,9 @@ export function ReviewsProvider({ children }: { children: ReactNode }) {
       }
     } catch (error) {
       logDatabaseError("Catch block - reviews error", error);
-      console.info("Using default reviews data due to database connection issue");
+      console.info(
+        "Using default reviews data due to database connection issue",
+      );
       setReviewsData(defaultReviewsData);
     } finally {
       setIsLoading(false);
@@ -156,7 +173,9 @@ export function ReviewsProvider({ children }: { children: ReactNode }) {
         section_title: newData.section_title ?? prev.section_title,
         overall_rating: newData.overall_rating ?? prev.overall_rating,
         total_reviews: newData.total_reviews ?? prev.total_reviews,
-        reviews: Array.isArray(newData.reviews) ? newData.reviews : prev.reviews,
+        reviews: Array.isArray(newData.reviews)
+          ? newData.reviews
+          : prev.reviews,
       };
     });
   };
@@ -177,7 +196,10 @@ export function ReviewsProvider({ children }: { children: ReactNode }) {
         (payload) => {
           console.log("Customer reviews updated:", payload);
           if (payload.new) {
-            const mappedData = safelyMergeReviewsData(defaultReviewsData, payload.new);
+            const mappedData = safelyMergeReviewsData(
+              defaultReviewsData,
+              payload.new,
+            );
             setReviewsData(mappedData);
           }
         },

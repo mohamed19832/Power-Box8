@@ -35,27 +35,30 @@ const defaultProductGalleryData: ProductGalleryData = {
       url: "https://cdn.builder.io/api/v1/image/assets%2F84282e2d620247d2b8d8845fda2c790e%2F79d471e5bc56457eb2c3b1c3eb6586ae?format=webp&width=800",
       title: "Complete Collection",
       alt: "Nutritious Snack Box with Breakfast Bars and Delicious Chips - 42 Count",
-      caption: "Full snack box overview"
+      caption: "Full snack box overview",
     },
     {
       url: "https://cdn.builder.io/api/v1/image/assets%2F84282e2d620247d2b8d8845fda2c790e%2F05b5599b733643de9ed02db80950feb9?format=webp&width=800",
       title: "Inside View",
       alt: "Inside view of snack box",
-      caption: "Individual snack packages"
+      caption: "Individual snack packages",
     },
     {
       url: "https://cdn.builder.io/api/v1/image/assets%2F84282e2d620247d2b8d8845fda2c790e%2Fec2c685b6b9d438f97083ea2cdb4458b?format=webp&width=800",
       title: "Beautiful Packaging",
       alt: "Outside box view",
-      caption: "Premium packaging design"
+      caption: "Premium packaging design",
     },
   ],
 };
 
-const ProductGalleryContext = createContext<ProductGalleryContextType | undefined>(undefined);
+const ProductGalleryContext = createContext<
+  ProductGalleryContextType | undefined
+>(undefined);
 
 export function ProductGalleryProvider({ children }: { children: ReactNode }) {
-  const [productGalleryData, setProductGalleryData] = useState<ProductGalleryData>(defaultProductGalleryData);
+  const [productGalleryData, setProductGalleryData] =
+    useState<ProductGalleryData>(defaultProductGalleryData);
   const [isLoading, setIsLoading] = useState(true);
 
   const loadProductGalleryData = async () => {
@@ -78,9 +81,13 @@ export function ProductGalleryProvider({ children }: { children: ReactNode }) {
       if (data) {
         // Map database data to our interface
         const mappedData: ProductGalleryData = {
-          section_title: data.section_title || defaultProductGalleryData.section_title,
-          description: data.description || defaultProductGalleryData.description,
-          images: Array.isArray(data.images) ? data.images : defaultProductGalleryData.images,
+          section_title:
+            data.section_title || defaultProductGalleryData.section_title,
+          description:
+            data.description || defaultProductGalleryData.description,
+          images: Array.isArray(data.images)
+            ? data.images
+            : defaultProductGalleryData.images,
         };
         setProductGalleryData(mappedData);
       } else {
@@ -88,7 +95,9 @@ export function ProductGalleryProvider({ children }: { children: ReactNode }) {
       }
     } catch (error) {
       logDatabaseError("Catch block - product gallery error", error);
-      console.info("Using default product gallery data due to database connection issue");
+      console.info(
+        "Using default product gallery data due to database connection issue",
+      );
       setProductGalleryData(defaultProductGalleryData);
     } finally {
       setIsLoading(false);
@@ -124,9 +133,13 @@ export function ProductGalleryProvider({ children }: { children: ReactNode }) {
           if (payload.new) {
             const data = payload.new;
             const mappedData: ProductGalleryData = {
-              section_title: data.section_title || defaultProductGalleryData.section_title,
-              description: data.description || defaultProductGalleryData.description,
-              images: Array.isArray(data.images) ? data.images : defaultProductGalleryData.images,
+              section_title:
+                data.section_title || defaultProductGalleryData.section_title,
+              description:
+                data.description || defaultProductGalleryData.description,
+              images: Array.isArray(data.images)
+                ? data.images
+                : defaultProductGalleryData.images,
             };
             setProductGalleryData(mappedData);
           }
@@ -152,7 +165,9 @@ export function ProductGalleryProvider({ children }: { children: ReactNode }) {
 export function useProductGallery() {
   const context = useContext(ProductGalleryContext);
   if (context === undefined) {
-    throw new Error("useProductGallery must be used within a ProductGalleryProvider");
+    throw new Error(
+      "useProductGallery must be used within a ProductGalleryProvider",
+    );
   }
   return context;
 }
