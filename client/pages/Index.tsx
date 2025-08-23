@@ -34,6 +34,7 @@ import { EnhancedExitIntentPopup } from "@/components/EnhancedExitIntentPopup";
 import { ProductPopup } from "@/components/ProductPopup";
 import { DatabaseFixPanel } from "@/components/DatabaseFixPanel";
 import { Database406Fix } from "@/components/Database406Fix";
+import { DatabaseConnectivityCheck } from "@/components/DatabaseConnectivityCheck";
 import { useExitIntent } from "@/hooks/use-exit-intent";
 
 export default function Index() {
