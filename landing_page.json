@@ -1,0 +1,431 @@
+{
+  "landing_page": {
+    "hero": {
+      "title": "Nutritious Snack Box with Breakfast Bars and Delicious Chips | Gift A Snack (42 Count)",
+      "rating": "4.6 from 23 reviews",
+      "price": "$22.99 $31.95",
+      "features": [
+        "Fresh & high-quality snacks",
+        "Walmart+ offer eligible"
+      ],
+      "delivery": "Fast & reliable delivery",
+      "stock": "Limited stock available",
+      "image_url": "https://lzfpvyzlndxsceheghtf.supabase.co/storage/v1/object/public/media_assets/gallery/Nutritious-Snack-Box-with-Breakfast-Bars-and-Delicious-Chips-Gift-A-Snack-42-Count_ddea9e31-65ff-4cd7-8a20-59b197814422.218716c6d1826c8cf773b56ad9304e39.webp",
+      "image_description": "Green box with '42 COUNT', assorted snacks like Fiber One, Black Forest, Organic Gummy Bears, Chewy Granola, Nature Valley, Nutri-Grain, Rice Krispies, 'Gift-a-snack ENERGY CARE PACKAGE', yellow 'Greeting Card Included'",
+      "buttons": [
+        {
+          "text": "★ View Product Details 🛒",
+          "action": "popup",
+          "popup_content": {
+            "title": "Nutritious Snack Box with Breakfast Bars and Delicious Chips | Gift A Snack (42 Count)",
+            "subtitle": "View detailed product information, pricing, and purchase options for this 42-piece snack collection.",
+            "product_name": "Nutritious Snack Box - Gift A Snack",
+            "rating": "4.6 ⭐ (23 reviews)",
+            "price": "$42.99 $31.95",
+            "save": "Save $11.04",
+            "features": [
+              "Fresh & high-quality snacks",
+              "Walmart+ offer eligible"
+            ],
+            "pieces_count": "42 Items",
+            "pieces_description": "Perfect variety for extended enjoyment",
+            "more_details": [
+              "Ultimate snack experience in a beautifully designed high-end packaging box",
+              "Packed with a variety of breakfast bars and savory snacks for daily energy",
+              "Individually packaged snacks for convenient grab-and-go options",
+              "Ideal for adults, teens, and college students alike",
+              "Arrives with a heartwarming greeting card for a personal touch"
+            ],
+            "image_url": "https://lzfpvyzlndxsceheghtf.supabase.co/storage/v1/object/public/media_assets/gallery/Nutritious-Snack-Box-with-Breakfast-Bars-and-Delicious-Chips-Gift-A-Snack-42-Count_ddea9e31-65ff-4cd7-8a20-59b197814422.218716c6d1826c8cf773b56ad9304e39.webp",
+            "image_description": "Green box with '42 COUNT', assorted snacks like Fiber One, Black Forest, Organic Gummy Bears, Chewy Granola, Nature Valley, Nutri-Grain, Rice Krispies, 'Gift-a-snack ENERGY CARE PACKAGE'",
+            "buttons": [
+              {
+                "text": "★ Buy Now on Walmart 🛒",
+                "action": "external",
+                "url": "https://www.walmart.com/ip/Healthy-Snack-Box-Tasty-Nutrient-Rich-Variety-42-Count-by-Gift-A-Snack/14479818419?selectedSellerId=16964&selectedOfferId=BEA9DA42A8853A4C927EECB4D702F303&clickid=3PE2sMyDBxycW1s0QQThKWW7Ukp2AmR-AQ%3AGxo0&irgwc=1&sourceid=imp_3PE2sMyDBxycW1s0QQThKWW7Ukp2AmR-AQ%3AGxo0&veh=aff&wmlspartner=imp_5610446&affiliates_ad_id=565706&campaign_id=9383&sharedid=mp_16964_2016489964_knpf1_4mtlu49_BEA9DA42A8853A4C927EECB4D702F303&utm_source=landing&utm_medium=cta&utm_campaign=snackbox"
+              },
+              {
+                "text": "Continue Browsing ★",
+                "action": "close"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Learn More About This Product ★",
+          "action": "popup",
+          "popup_content": {
+            "title": "Nutritious Snack Box with Breakfast Bars and Delicious Chips | Gift A Snack (42 Count)",
+            "subtitle": "View detailed product information, pricing, and purchase options for this 42-piece snack collection.",
+            "product_name": "Nutritious Snack Box - Gift A Snack",
+            "rating": "4.6 ⭐ (23 reviews)",
+            "price": "$42.99 $31.95",
+            "save": "Save $11.04",
+            "features": [
+              "Fresh & high-quality snacks",
+              "Walmart+ offer eligible"
+            ],
+            "pieces_count": "42 Items",
+            "pieces_description": "Perfect variety for extended enjoyment",
+            "more_details": [
+              "Ultimate snack experience in a beautifully designed high-end packaging box",
+              "Packed with a variety of breakfast bars and savory snacks for daily energy",
+              "Individually packaged snacks for convenient grab-and-go options",
+              "Ideal for adults, teens, and college students alike",
+              "Arrives with a heartwarming greeting card for a personal touch"
+            ],
+            "image_url": "https://lzfpvyzlndxsceheghtf.supabase.co/storage/v1/object/public/media_assets/gallery/Nutritious-Snack-Box-with-Breakfast-Bars-and-Delicious-Chips-Gift-A-Snack-42-Count_ddea9e31-65ff-4cd7-8a20-59b197814422.218716c6d1826c8cf773b56ad9304e39.webp",
+            "image_description": "Green box with '42 COUNT', assorted snacks like Fiber One, Black Forest, Organic Gummy Bears, Chewy Granola, Nature Valley, Nutri-Grain, Rice Krispies, 'Gift-a-snack ENERGY CARE PACKAGE'",
+            "buttons": [
+              {
+                "text": "★ Buy Now on Walmart 🛒",
+                "action": "external",
+                "url": "https://www.walmart.com/ip/Healthy-Snack-Box-Tasty-Nutrient-Rich-Variety-42-Count-by-Gift-A-Snack/14479818419?selectedSellerId=16964&selectedOfferId=BEA9DA42A8853A4C927EECB4D702F303&clickid=3PE2sMyDBxycW1s0QQThKWW7Ukp2AmR-AQ%3AGxo0&irgwc=1&sourceid=imp_3PE2sMyDBxycW1s0QQThKWW7Ukp2AmR-AQ%3AGxo0&veh=aff&wmlspartner=imp_5610446&affiliates_ad_id=565706&campaign_id=9383&sharedid=mp_16964_2016489964_knpf1_4mtlu49_BEA9DA42A8853A4C927EECB4D702F303&utm_source=landing&utm_medium=cta&utm_campaign=snackbox"
+              },
+              {
+                "text": "Continue Browsing ★",
+                "action": "close"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "why_choose": {
+      "title": "Why Choose Our Nutritious Snack Box?",
+      "cards": [
+        {
+          "title": "Variety of Snacks",
+          "description": "Perfect mix of breakfast bars and savory snacks for any time of day",
+          "image_url": "https://lzfpvyzlndxsceheghtf.supabase.co/storage/v1/object/public/media_assets/gallery/Nutritious-Snack-Box-with-Breakfast-Bars-and-Delicious-Chips-Gift-A-Snack-42-Count_ddea9e31-65ff-4cd7-8a20-59b197814422.218716c6d1826c8cf773b56ad9304e39.webp",
+          "image_description": "Open box with snacks like Corn Nuts, Welch's, Hi-Chew, heart illustration; Some snacks may be substituted with similar or higher-value items due to availability and freshness. Customer satisfaction is our top priority!"
+        },
+        {
+          "title": "High-End Packaging",
+          "description": "Attractive and professional packaging that makes a great impression",
+          "image_url": "https://lzfpvyzlndxsceheghtf.supabase.co/storage/v1/object/public/media_assets/gallery/Nutritious-Snack-Box-with-Breakfast-Bars-and-Delicious-Chips-Gift-A-Snack-42-Count_ddea9e31-65ff-4cd7-8a20-59b197814422.218716c6d1826c8cf773b56ad9304e39.webp",
+          "image_description": "Pink 'Gift-a-snack' packaging; Please Note: Some snacks may be replaced with similar or higher value items"
+        },
+        {
+          "title": "Grab-and-Go Convenience",
+          "description": "Individually packaged snacks perfect for busy lifestyles",
+          "image_url": "https://lzfpvyzlndxsceheghtf.supabase.co/storage/v1/object/public/media_assets/gallery/Nutritious-Snack-Box-with-Breakfast-Bars-and-Delicious-Chips-Gift-A-Snack-42-Count_ddea9e31-65ff-4cd7-8a20-59b197814422.218716c6d1826c8cf773b56ad9304e39.webp",
+          "image_description": "Box with snacks like Skittles, Popcorn, Chewy Granola Bars, Organic Gummy Bears, Nature Valley Treats, with 'ENERGY' label"
+        },
+        {
+          "title": "Suitable for All Ages",
+          "description": "Perfect for adults, teens, and college students alike",
+          "image_url": "https://lzfpvyzlndxsceheghtf.supabase.co/storage/v1/object/public/media_assets/gallery/Nutritious-Snack-Box-with-Breakfast-Bars-and-Delicious-Chips-Gift-A-Snack-42-Count_ddea9e31-65ff-4cd7-8a20-59b197814422.218716c6d1826c8cf773b56ad9304e39.webp",
+          "image_description": "Assortment of snacks including Chewy Granola Bars, Organic Gummy Bears, Nature Valley Treats, with 'ENERGY' label"
+        },
+        {
+          "title": "Heartwarming Greeting Card",
+          "description": "Comes with a special greeting card to show you care",
+          "image_url": "https://lzfpvyzlndxsceheghtf.supabase.co/storage/v1/object/public/media_assets/gallery/Nutritious-Snack-Box-with-Breakfast-Bars-and-Delicious-Chips-Gift-A-Snack-42-Count_ddea9e31-65ff-4cd7-8a20-59b197814422.218716c6d1826c8cf773b56ad9304e39.webp",
+          "image_description": "Open turquoise box with 'Gift-a-snack' carton, snacks like Corn Nuts, Welch's, Hi-Chew, red heart illustration"
+        },
+        {
+          "title": "42 Count Value",
+          "description": "Generous quantity ensuring lasting satisfaction and value",
+          "image_url": "https://lzfpvyzlndxsceheghtf.supabase.co/storage/v1/object/public/media_assets/gallery/Nutritious-Snack-Box-with-Breakfast-Bars-and-Delicious-Chips-Gift-A-Snack-42-Count_ddea9e31-65ff-4cd7-8a20-59b197814422.218716c6d1826c8cf773b56ad9304e39.webp",
+          "image_description": "Green box with '42 COUNT', assorted snacks like Fiber One, Black Forest, Organic Gummy Bears, Chewy Granola, Nature Valley, Nutri-Grain, Rice Krispies, 'Gift-a-snack ENERGY CARE PACKAGE'"
+        }
+      ],
+      "button": {
+        "text": "View Product Details 🛒",
+        "action": "popup",
+        "popup_content": {
+          "title": "Nutritious Snack Box with Breakfast Bars and Delicious Chips | Gift A Snack (42 Count)",
+          "subtitle": "View detailed product information, pricing, and purchase options for this 42-piece snack collection.",
+          "product_name": "Nutritious Snack Box - Gift A Snack",
+          "rating": "4.6 ⭐ (23 reviews)",
+          "price": "$42.99 $31.95",
+          "save": "Save $11.04",
+          "features": [
+            "Fresh & high-quality snacks",
+            "Walmart+ offer eligible"
+          ],
+          "pieces_count": "42 Items",
+          "pieces_description": "Perfect variety for extended enjoyment",
+          "more_details": [
+            "Ultimate snack experience in a beautifully designed high-end packaging box",
+            "Packed with a variety of breakfast bars and savory snacks for daily energy",
+            "Individually packaged snacks for convenient grab-and-go options",
+            "Ideal for adults, teens, and college students alike",
+            "Arrives with a heartwarming greeting card for a personal touch"
+          ],
+          "image_url": "https://lzfpvyzlndxsceheghtf.supabase.co/storage/v1/object/public/media_assets/gallery/Nutritious-Snack-Box-with-Breakfast-Bars-and-Delicious-Chips-Gift-A-Snack-42-Count_ddea9e31-65ff-4cd7-8a20-59b197814422.218716c6d1826c8cf773b56ad9304e39.webp",
+          "image_description": "Green box with '42 COUNT', assorted snacks like Fiber One, Black Forest, Organic Gummy Bears, Chewy Granola, Nature Valley, Nutri-Grain, Rice Krispies, 'Gift-a-snack ENERGY CARE PACKAGE'",
+          "buttons": [
+            {
+              "text": "★ Buy Now on Walmart 🛒",
+              "action": "external",
+              "url": "https://www.walmart.com/ip/Healthy-Snack-Box-Tasty-Nutrient-Rich-Variety-42-Count-by-Gift-A-Snack/14479818419?selectedSellerId=16964&selectedOfferId=BEA9DA42A8853A4C927EECB4D702F303&clickid=3PE2sMyDBxycW1s0QQThKWW7Ukp2AmR-AQ%3AGxo0&irgwc=1&sourceid=imp_3PE2sMyDBxycW1s0QQThKWW7Ukp2AmR-AQ%3AGxo0&veh=aff&wmlspartner=imp_5610446&affiliates_ad_id=565706&campaign_id=9383&sharedid=mp_16964_2016489964_knpf1_4mtlu49_BEA9DA42A8853A4C927EECB4D702F303&utm_source=landing&utm_medium=cta&utm_campaign=snackbox"
+            },
+            {
+              "text": "Continue Browsing ★",
+              "action": "close"
+            }
+          ]
+        }
+      },
+      "quick_view_button": {
+        "text": "Quick View 🛒",
+        "action": "popup",
+        "popup_content": {
+          "title": "Nutritious Snack Box with Breakfast Bars and Delicious Chips | Gift A Snack (42 Count)",
+          "subtitle": "View detailed product information, pricing, and purchase options for this 42-piece snack collection.",
+          "product_name": "Nutritious Snack Box - Gift A Snack",
+          "rating": "4.6 ⭐ (23 reviews)",
+          "price": "$42.99 $31.95",
+          "save": "Save $11.04",
+          "features": [
+            "Fresh & high-quality snacks",
+            "Walmart+ offer eligible"
+          ],
+          "pieces_count": "42 Items",
+          "pieces_description": "Perfect variety for extended enjoyment",
+          "more_details": [
+            "Ultimate snack experience in a beautifully designed high-end packaging box",
+            "Packed with a variety of breakfast bars and savory snacks for daily energy",
+            "Individually packaged snacks for convenient grab-and-go options",
+            "Ideal for adults, teens, and college students alike",
+            "Arrives with a heartwarming greeting card for a personal touch"
+          ],
+          "image_url": "https://lzfpvyzlndxsceheghtf.supabase.co/storage/v1/object/public/media_assets/gallery/Nutritious-Snack-Box-with-Breakfast-Bars-and-Delicious-Chips-Gift-A-Snack-42-Count_ddea9e31-65ff-4cd7-8a20-59b197814422.218716c6d1826c8cf773b56ad9304e39.webp",
+          "image_description": "Green box with '42 COUNT', assorted snacks like Fiber One, Black Forest, Organic Gummy Bears, Chewy Granola, Nature Valley, Nutri-Grain, Rice Krispies, 'Gift-a-snack ENERGY CARE PACKAGE'",
+          "buttons": [
+            {
+              "text": "★ Buy Now on Walmart 🛒",
+              "action": "external",
+              "url": "https://www.walmart.com/ip/Healthy-Snack-Box-Tasty-Nutrient-Rich-Variety-42-Count-by-Gift-A-Snack/14479818419?selectedSellerId=16964&selectedOfferId=BEA9DA42A8853A4C927EECB4D702F303&clickid=3PE2sMyDBxycW1s0QQThKWW7Ukp2AmR-AQ%3AGxo0&irgwc=1&sourceid=imp_3PE2sMyDBxycW1s0QQThKWW7Ukp2AmR-AQ%3AGxo0&veh=aff&wmlspartner=imp_5610446&affiliates_ad_id=565706&campaign_id=9383&sharedid=mp_16964_2016489964_knpf1_4mtlu49_BEA9DA42A8853A4C927EECB4D702F303&utm_source=landing&utm_medium=cta&utm_campaign=snackbox"
+            },
+            {
+              "text": "Continue Browsing ★",
+              "action": "close"
+            }
+          ]
+        }
+      }
+    },
+    "walmart_seller_info": {
+      "boxes": [
+        {
+          "title": "Walmart",
+          "subtitle": "Official Walmart Seller",
+          "description": "Secure checkout and fast delivery"
+        },
+        {
+          "title": "Pro Seller",
+          "rating": "★★★★★ from 570 reviews"
+        },
+        {
+          "title": "Free 90-Day Returns",
+          "description": "Shop with confidence - easy returns"
+        }
+      ],
+      "button": {
+        "text": "View Product Details 🛒",
+        "action": "popup",
+        "popup_content": {
+          "title": "Nutritious Snack Box with Breakfast Bars and Delicious Chips | Gift A Snack (42 Count)",
+          "subtitle": "View detailed product information, pricing, and purchase options for this 42-piece snack collection.",
+          "product_name": "Nutritious Snack Box - Gift A Snack",
+          "rating": "4.6 ⭐ (23 reviews)",
+          "price": "$42.99 $31.95",
+          "save": "Save $11.04",
+          "features": [
+            "Fresh & high-quality snacks",
+            "Walmart+ offer eligible"
+          ],
+          "pieces_count": "42 Items",
+          "pieces_description": "Perfect variety for extended enjoyment",
+          "more_details": [
+            "Ultimate snack experience in a beautifully designed high-end packaging box",
+            "Packed with a variety of breakfast bars and savory snacks for daily energy",
+            "Individually packaged snacks for convenient grab-and-go options",
+            "Ideal for adults, teens, and college students alike",
+            "Arrives with a heartwarming greeting card for a personal touch"
+          ],
+          "image_url": "https://lzfpvyzlndxsceheghtf.supabase.co/storage/v1/object/public/media_assets/gallery/Nutritious-Snack-Box-with-Breakfast-Bars-and-Delicious-Chips-Gift-A-Snack-42-Count_ddea9e31-65ff-4cd7-8a20-59b197814422.218716c6d1826c8cf773b56ad9304e39.webp",
+          "image_description": "Green box with '42 COUNT', assorted snacks like Fiber One, Black Forest, Organic Gummy Bears, Chewy Granola, Nature Valley, Nutri-Grain, Rice Krispies, 'Gift-a-snack ENERGY CARE PACKAGE'",
+          "buttons": [
+            {
+              "text": "★ Buy Now on Walmart 🛒",
+              "action": "external",
+              "url": "https://www.walmart.com/ip/Healthy-Snack-Box-Tasty-Nutrient-Rich-Variety-42-Count-by-Gift-A-Snack/14479818419?selectedSellerId=16964&selectedOfferId=BEA9DA42A8853A4C927EECB4D702F303&clickid=3PE2sMyDBxycW1s0QQThKWW7Ukp2AmR-AQ%3AGxo0&irgwc=1&sourceid=imp_3PE2sMyDBxycW1s0QQThKWW7Ukp2AmR-AQ%3AGxo0&veh=aff&wmlspartner=imp_5610446&affiliates_ad_id=565706&campaign_id=9383&sharedid=mp_16964_2016489964_knpf1_4mtlu49_BEA9DA42A8853A4C927EECB4D702F303&utm_source=landing&utm_medium=cta&utm_campaign=snackbox"
+            },
+            {
+              "text": "Continue Browsing ★",
+              "action": "close"
+            }
+          ]
+        }
+      }
+    },
+    "inside_box": {
+      "title": "See What's Inside Your Box",
+      "images": [
+        {
+          "caption": "Complete Collection",
+          "image_url": "https://lzfpvyzlndxsceheghtf.supabase.co/storage/v1/object/public/media_assets/gallery/Nutritious-Snack-Box-with-Breakfast-Bars-and-Delicious-Chips-Gift-A-Snack-42-Count_ddea9e31-65ff-4cd7-8a20-59b197814422.218716c6d1826c8cf773b56ad9304e39.webp",
+          "description": "Assortment of snacks including Chewy Granola Bars, Organic Gummy Bears, Nature Valley Treats, Black Forest, Nutri-Grain, etc., with 'ENERGY' label"
+        },
+        {
+          "caption": "Inside View",
+          "image_url": "https://lzfpvyzlndxsceheghtf.supabase.co/storage/v1/object/public/media_assets/gallery/Nutritious-Snack-Box-with-Breakfast-Bars-and-Delicious-Chips-Gift-A-Snack-42-Count_ddea9e31-65ff-4cd7-8a20-59b197814422.218716c6d1826c8cf773b56ad9304e39.webp",
+          "description": "Open box showing snacks like Corn Nuts, Welch's, Hi-Chew, with 'Gift-a-snack' carton and red heart illustration"
+        },
+        {
+          "caption": "Beautiful Packaging",
+          "image_url": "https://lzfpvyzlndxsceheghtf.supabase.co/storage/v1/object/public/media_assets/gallery/Nutritious-Snack-Box-with-Breakfast-Bars-and-Delicious-Chips-Gift-A-Snack-42-Count_ddea9e31-65ff-4cd7-8a20-59b197814422.218716c6d1826c8cf773b56ad9304e39.webp",
+          "description": "Pink patterned packaging with 'Gift-a-snack' and scattered snacks"
+        }
+      ],
+      "button": {
+        "text": "View Product Details 🛒",
+        "action": "popup",
+        "popup_content": {
+          "title": "Nutritious Snack Box with Breakfast Bars and Delicious Chips | Gift A Snack (42 Count)",
+          "subtitle": "View detailed product information, pricing, and purchase options for this 42-piece snack collection.",
+          "product_name": "Nutritious Snack Box - Gift A Snack",
+          "rating": "4.6 ⭐ (23 reviews)",
+          "price": "$42.99 $31.95",
+          "save": "Save $11.04",
+          "features": [
+            "Fresh & high-quality snacks",
+            "Walmart+ offer eligible"
+          ],
+          "pieces_count": "42 Items",
+          "pieces_description": "Perfect variety for extended enjoyment",
+          "more_details": [
+            "Ultimate snack experience in a beautifully designed high-end packaging box",
+            "Packed with a variety of breakfast bars and savory snacks for daily energy",
+            "Individually packaged snacks for convenient grab-and-go options",
+            "Ideal for adults, teens, and college students alike",
+            "Arrives with a heartwarming greeting card for a personal touch"
+          ],
+          "image_url": "https://lzfpvyzlndxsceheghtf.supabase.co/storage/v1/object/public/media_assets/gallery/Nutritious-Snack-Box-with-Breakfast-Bars-and-Delicious-Chips-Gift-A-Snack-42-Count_ddea9e31-65ff-4cd7-8a20-59b197814422.218716c6d1826c8cf773b56ad9304e39.webp",
+          "image_description": "Green box with '42 COUNT', assorted snacks like Fiber One, Black Forest, Organic Gummy Bears, Chewy Granola, Nature Valley, Nutri-Grain, Rice Krispies, 'Gift-a-snack ENERGY CARE PACKAGE'",
+          "buttons": [
+            {
+              "text": "★ Buy Now on Walmart 🛒",
+              "action": "external",
+              "url": "https://www.walmart.com/ip/Healthy-Snack-Box-Tasty-Nutrient-Rich-Variety-42-Count-by-Gift-A-Snack/14479818419?selectedSellerId=16964&selectedOfferId=BEA9DA42A8853A4C927EECB4D702F303&clickid=3PE2sMyDBxycW1s0QQThKWW7Ukp2AmR-AQ%3AGxo0&irgwc=1&sourceid=imp_3PE2sMyDBxycW1s0QQThKWW7Ukp2AmR-AQ%3AGxo0&veh=aff&wmlspartner=imp_5610446&affiliates_ad_id=565706&campaign_id=9383&sharedid=mp_16964_2016489964_knpf1_4mtlu49_BEA9DA42A8853A4C927EECB4D702F303&utm_source=landing&utm_medium=cta&utm_campaign=snackbox"
+            },
+            {
+              "text": "Continue Browsing ★",
+              "action": "close"
+            }
+          ]
+        }
+      }
+    },
+    "customer_reviews": {
+      "title": "What Our Customers Say",
+      "subtitle": "Join thousands of satisfied customers who love our nutritious snack boxes",
+      "cards": [
+        {
+          "name": "Sarah M.",
+          "rating": "★★★★★",
+          "review": "Amazing variety! Perfect for our office team. Everyone loved the selection of snacks.",
+          "image_url": "https://lzfpvyzlndxsceheghtf.supabase.co/storage/v1/object/public/media_assets/gallery/Nutritious-Snack-Box-with-Breakfast-Bars-and-Delicious-Chips-Gift-A-Snack-42-Count_ddea9e31-65ff-4cd7-8a20-59b197814422.218716c6d1826c8cf773b56ad9304e39.webp"
+        },
+        {
+          "name": "Mike D.",
+          "rating": "★★★★★",
+          "review": "Great gift idea! Sent this to my college son and he was thrilled with all the different snacks.",
+          "image_url": "https://lzfpvyzlndxsceheghtf.supabase.co/storage/v1/object/public/media_assets/gallery/Nutritious-Snack-Box-with-Breakfast-Bars-and-Delicious-Chips-Gift-A-Snack-42-Count_ddea9e31-65ff-4cd7-8a20-59b197814422.218716c6d1826c8cf773b56ad9304e39.webp"
+        },
+        {
+          "name": "Lisa K.",
+          "rating": "★★★★★",
+          "review": "Good quality snacks and fast delivery. Would definitely order again.",
+          "image_url": "https://lzfpvyzlndxsceheghtf.supabase.co/storage/v1/object/public/media_assets/gallery/Nutritious-Snack-Box-with-Breakfast-Bars-and-Delicious-Chips-Gift-A-Snack-42-Count_ddea9e31-65ff-4cd7-8a20-59b197814422.218716c6d1826c8cf773b56ad9304e39.webp"
+        },
+        {
+          "name": "James T.",
+          "rating": "★★★★★",
+          "review": "Excellent quality and presentation. The packaging is beautiful and the snacks are fresh and delicious.",
+          "image_url": "https://lzfpvyzlndxsceheghtf.supabase.co/storage/v1/object/public/media_assets/gallery/Nutritious-Snack-Box-with-Breakfast-Bars-and-Delicious-Chips-Gift-A-Snack-42-Count_ddea9e31-65ff-4cd7-8a20-59b197814422.218716c6d1826c8cf773b56ad9304e39.webp"
+        },
+        {
+          "name": "Emily R.",
+          "rating": "★★★★★",
+          "review": "Perfect for our company break room! Everyone keeps asking where we got these amazing snacks.",
+          "image_url": "https://lzfpvyzlndxsceheghtf.supabase.co/storage/v1/object/public/media_assets/gallery/Nutritious-Snack-Box-with-Breakfast-Bars-and-Delicious-Chips-Gift-A-Snack-42-Count_ddea9e31-65ff-4cd7-8a20-59b197814422.218716c6d1826c8cf773b56ad9304e39.webp"
+        },
+        {
+          "name": "David C.",
+          "rating": "★★★★★",
+          "review": "Great variety and fast shipping. My kids love the breakfast bars and I enjoy the healthier options.",
+          "image_url": "https://lzfpvyzlndxsceheghtf.supabase.co/storage/v1/object/public/media_assets/gallery/Nutritious-Snack-Box-with-Breakfast-Bars-and-Delicious-Chips-Gift-A-Snack-42-Count_ddea9e31-65ff-4cd7-8a20-59b197814422.218716c6d1826c8cf773b56ad9304e39.webp"
+        }
+      ],
+      "overall_rating": "★★★★★ Based on verified customer reviews",
+      "button": {
+        "text": "★ Quick View 🛒",
+        "action": "popup",
+        "popup_content": {
+          "title": "Nutritious Snack Box with Breakfast Bars and Delicious Chips | Gift A Snack (42 Count)",
+          "subtitle": "View detailed product information, pricing, and purchase options for this 42-piece snack collection.",
+          "product_name": "Nutritious Snack Box - Gift A Snack",
+          "rating": "4.6 ⭐ (23 reviews)",
+          "price": "$42.99 $31.95",
+          "save": "Save $11.04",
+          "features": [
+            "Fresh & high-quality snacks",
+            "Walmart+ offer eligible"
+          ],
+          "pieces_count": "42 Items",
+          "pieces_description": "Perfect variety for extended enjoyment",
+          "more_details": [
+            "Ultimate snack experience in a beautifully designed high-end packaging box",
+            "Packed with a variety of breakfast bars and savory snacks for daily energy",
+            "Individually packaged snacks for convenient grab-and-go options",
+            "Ideal for adults, teens, and college students alike",
+            "Arrives with a heartwarming greeting card for a personal touch"
+          ],
+          "image_url": "https://lzfpvyzlndxsceheghtf.supabase.co/storage/v1/object/public/media_assets/gallery/Nutritious-Snack-Box-with-Breakfast-Bars-and-Delicious-Chips-Gift-A-Snack-42-Count_ddea9e31-65ff-4cd7-8a20-59b197814422.218716c6d1826c8cf773b56ad9304e39.webp",
+          "image_description": "Green box with '42 COUNT', assorted snacks like Fiber One, Black Forest, Organic Gummy Bears, Chewy Granola, Nature Valley, Nutri-Grain, Rice Krispies, 'Gift-a-snack ENERGY CARE PACKAGE'",
+          "buttons": [
+            {
+              "text": "★ Buy Now on Walmart 🛒",
+              "action": "external",
+              "url": "https://www.walmart.com/ip/Healthy-Snack-Box-Tasty-Nutrient-Rich-Variety-42-Count-by-Gift-A-Snack/14479818419?selectedSellerId=16964&selectedOfferId=BEA9DA42A8853A4C927EECB4D702F303&clickid=3PE2sMyDBxycW1s0QQThKWW7Ukp2AmR-AQ%3AGxo0&irgwc=1&sourceid=imp_3PE2sMyDBxycW1s0QQThKWW7Ukp2AmR-AQ%3AGxo0&veh=aff&wmlspartner=imp_5610446&affiliates_ad_id=565706&campaign_id=9383&sharedid=mp_16964_2016489964_knpf1_4mtlu49_BEA9DA42A8853A4C927EECB4D702F303&utm_source=landing&utm_medium=cta&utm_campaign=snackbox"
+            },
+            {
+              "text": "Continue Browsing ★",
+              "action": "close"
+            }
+          ]
+        }
+      }
+    },
+    "social_media": {
+      "title": "Follow Us",
+      "links": [
+        {
+          "platform": "Facebook",
+          "icon": "f"
+        },
+        {
+          "platform": "Instagram",
+          "icon": "ig"
+        },
+        {
+          "platform": "Twitter",
+          "icon": "tw"
+        },
+        {
+          "platform": "YouTube",
+          "icon": "yt"
+        },
+        {
+          "platform": "TikTok",
+          "icon": "tt"
+        }
+      ]
+    }
+  }
+}

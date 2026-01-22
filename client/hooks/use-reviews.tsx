@@ -8,20 +8,21 @@ import {
 import { supabase } from "@/lib/supabaseClient";
 import { logDatabaseError } from "@/lib/error-handler";
 
-interface Review {
+interface CustomerReview {
   name: string;
   rating: number;
-  text: string;
+  comment: string;
   date: string;
   verified: boolean;
-  image?: string; // URL for customer profile image
+  image: string;
+  location?: string;
 }
 
 interface ReviewsData {
-  title: string;
+  section_title: string;
   overall_rating: number;
   total_reviews: number;
-  reviews: Review[];
+  reviews: CustomerReview[];
 }
 
 interface ReviewsContextType {
@@ -31,57 +32,69 @@ interface ReviewsContextType {
 }
 
 const defaultReviewsData: ReviewsData = {
-  title: "What Our Customers Say",
+  section_title: "What Our Customers Say",
   overall_rating: 4.6,
   total_reviews: 27,
   reviews: [
     {
       name: "Sarah M.",
       rating: 5,
-      text: "Amazing variety! Perfect for our office team. Everyone loved the selection of snacks.",
+      comment:
+        "Amazing variety! Perfect for our office team. Everyone loved the selection of snacks.",
       date: "2 weeks ago",
       verified: true,
       image: "",
+      location: "New York, NY",
     },
     {
       name: "Mike D.",
       rating: 5,
-      text: "Great gift idea! Sent this to my college son and he was thrilled with all the different snacks.",
+      comment:
+        "Great gift idea! Sent this to my college son and he was thrilled with all the different snacks.",
       date: "1 month ago",
       verified: true,
       image: "",
+      location: "California, CA",
     },
     {
       name: "Lisa K.",
       rating: 4,
-      text: "Good quality snacks and fast delivery. Would definitely order again.",
+      comment:
+        "Good quality snacks and fast delivery. Would definitely order again.",
       date: "3 weeks ago",
       verified: true,
       image: "",
+      location: "Texas, TX",
     },
     {
       name: "James T.",
       rating: 5,
-      text: "Excellent quality and presentation. The packaging is beautiful and the snacks are fresh and delicious.",
+      comment:
+        "Excellent quality and presentation. The packaging is beautiful and the snacks are fresh and delicious.",
       date: "1 week ago",
       verified: true,
       image: "",
+      location: "Florida, FL",
     },
     {
       name: "Emily R.",
       rating: 5,
-      text: "Perfect for our company break room! Everyone keeps asking where we got these amazing snacks.",
+      comment:
+        "Perfect for our company break room! Everyone keeps asking where we got these amazing snacks.",
       date: "5 days ago",
       verified: true,
       image: "",
+      location: "Illinois, IL",
     },
     {
       name: "David C.",
       rating: 4,
-      text: "Great variety and fast shipping. My kids love the breakfast bars and I enjoy the healthier options.",
+      comment:
+        "Great variety and fast shipping. My kids love the breakfast bars and I enjoy the healthier options.",
       date: "4 days ago",
       verified: true,
       image: "",
+      location: "Washington, WA",
     },
   ],
 };
@@ -89,27 +102,24 @@ const defaultReviewsData: ReviewsData = {
 // Safe merge function that preserves structure
 function safelyMergeReviewsData(
   defaultData: ReviewsData,
-  contentData: any,
+  dbData: any,
 ): ReviewsData {
-  if (!contentData || typeof contentData !== "object") {
+  if (!dbData || typeof dbData !== "object") {
     return defaultData;
   }
 
   return {
-    title:
-      typeof contentData.title === "string"
-        ? contentData.title
-        : defaultData.title,
+    section_title: dbData.section_title || defaultData.section_title,
     overall_rating:
-      typeof contentData.overall_rating === "number"
-        ? contentData.overall_rating
+      typeof dbData.overall_rating === "number"
+        ? dbData.overall_rating
         : defaultData.overall_rating,
     total_reviews:
-      typeof contentData.total_reviews === "number"
-        ? contentData.total_reviews
+      typeof dbData.total_reviews === "number"
+        ? dbData.total_reviews
         : defaultData.total_reviews,
-    reviews: Array.isArray(contentData.reviews)
-      ? contentData.reviews
+    reviews: Array.isArray(dbData.reviews)
+      ? dbData.reviews
       : defaultData.reviews,
   };
 }
@@ -134,18 +144,14 @@ export function ReviewsProvider({ children }: { children: ReactNode }) {
         } else {
           logDatabaseError("Error loading reviews data", error);
         }
-        // Always ensure we have valid data
         setReviewsData(defaultReviewsData);
         return;
       }
 
-      if (data && data.content) {
-        // Use safe merge instead of shallow spread
-        const mergedData = safelyMergeReviewsData(
-          defaultReviewsData,
-          data.content,
-        );
-        setReviewsData(mergedData);
+      if (data) {
+        // Map database data to our interface
+        const mappedData = safelyMergeReviewsData(defaultReviewsData, data);
+        setReviewsData(mappedData);
       } else {
         setReviewsData(defaultReviewsData);
       }
@@ -164,7 +170,7 @@ export function ReviewsProvider({ children }: { children: ReactNode }) {
     setReviewsData((prev) => {
       // Safe update that preserves structure
       return {
-        title: newData.title ?? prev.title,
+        section_title: newData.section_title ?? prev.section_title,
         overall_rating: newData.overall_rating ?? prev.overall_rating,
         total_reviews: newData.total_reviews ?? prev.total_reviews,
         reviews: Array.isArray(newData.reviews)
@@ -189,12 +195,12 @@ export function ReviewsProvider({ children }: { children: ReactNode }) {
         },
         (payload) => {
           console.log("Customer reviews updated:", payload);
-          if (payload.new && payload.new.content) {
-            const mergedData = safelyMergeReviewsData(
+          if (payload.new) {
+            const mappedData = safelyMergeReviewsData(
               defaultReviewsData,
-              payload.new.content,
+              payload.new,
             );
-            setReviewsData(mergedData);
+            setReviewsData(mappedData);
           }
         },
       )

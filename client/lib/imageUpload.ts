@@ -7,14 +7,14 @@ interface UploadResult {
 }
 
 /**
- * Enhanced image upload utility that supports multiple storage buckets
+ * Enhanced image upload utility for media_assets bucket with structured folders
  * @param file - The image file to upload
- * @param bucketType - The type of bucket to upload to ('hero', 'customer_reviews', etc.)
+ * @param category - The category for organizing uploads ('hero', 'gallery', 'reviews', 'icons')
  * @returns Promise with success status, URL, or error message
  */
 export async function uploadImageToSupabase(
   file: File,
-  bucketType: string = "images",
+  category: string = "gallery",
 ): Promise<UploadResult> {
   try {
     // Validate file type
@@ -24,21 +24,22 @@ export async function uploadImageToSupabase(
       "image/png",
       "image/gif",
       "image/webp",
+      "image/svg+xml",
     ];
     if (!allowedTypes.includes(file.type)) {
       return {
         success: false,
         error:
-          "Invalid file type. Please upload a JPEG, PNG, GIF, or WebP image.",
+          "Invalid file type. Please upload a JPEG, PNG, GIF, WebP, or SVG image.",
       };
     }
 
-    // Validate file size (5MB limit)
-    const maxSize = 5 * 1024 * 1024; // 5MB in bytes
+    // Validate file size (10MB limit)
+    const maxSize = 10 * 1024 * 1024; // 10MB in bytes
     if (file.size > maxSize) {
       return {
         success: false,
-        error: "File too large. Please upload an image smaller than 5MB.",
+        error: "File too large. Please upload an image smaller than 10MB.",
       };
     }
 
@@ -46,25 +47,20 @@ export async function uploadImageToSupabase(
     const timestamp = Date.now();
     const randomString = Math.random().toString(36).substring(2, 15);
     const fileExtension = file.name.split(".").pop()?.toLowerCase() || "jpg";
-    const fileName = `${bucketType}-${timestamp}-${randomString}.${fileExtension}`;
 
-    // Determine the correct bucket based on bucketType
-    let bucketName: string;
-    switch (bucketType) {
-      case "customer_reviews":
-        bucketName = "customer_reviews";
-        break;
-      case "hero":
-      case "images":
-      default:
-        bucketName = "images";
-        break;
-    }
+    // Validate category and set appropriate folder path
+    const validCategories = ["hero", "gallery", "reviews", "icons"];
+    const folderCategory = validCategories.includes(category.toLowerCase())
+      ? category.toLowerCase()
+      : "gallery";
 
-    // Upload file to Supabase Storage
+    const fileName = `${folderCategory}-${timestamp}-${randomString}.${fileExtension}`;
+    const filePath = `${folderCategory}/${fileName}`;
+
+    // Upload file to Supabase Storage with correct path
     const { data, error } = await supabase.storage
-      .from(bucketName)
-      .upload(fileName, file, {
+      .from("media_assets")
+      .upload(filePath, file, {
         cacheControl: "3600",
         upsert: false,
       });
@@ -86,7 +82,7 @@ export async function uploadImageToSupabase(
 
     // Get the public URL for the uploaded file
     const { data: urlData } = supabase.storage
-      .from(bucketName)
+      .from("media_assets")
       .getPublicUrl(data.path);
 
     if (!urlData?.publicUrl) {
@@ -97,7 +93,7 @@ export async function uploadImageToSupabase(
     }
 
     console.log(
-      `✅ Image uploaded successfully to ${bucketName}:`,
+      `✅ Image uploaded successfully to media_assets/${folderCategory}:`,
       urlData.publicUrl,
     );
 
@@ -120,12 +116,12 @@ export async function uploadImageToSupabase(
 /**
  * Delete an image from Supabase Storage
  * @param imageUrl - The full URL of the image to delete
- * @param bucketType - The bucket the image is stored in
+ * @param category - The category the image is stored in
  * @returns Promise with success status
  */
 export async function deleteImageFromSupabase(
   imageUrl: string,
-  bucketType: string = "images",
+  category: string = "gallery",
 ): Promise<{ success: boolean; error?: string }> {
   try {
     // Extract filename from URL
@@ -139,23 +135,18 @@ export async function deleteImageFromSupabase(
       };
     }
 
-    // Determine the correct bucket
-    let bucketName: string;
-    switch (bucketType) {
-      case "customer_reviews":
-        bucketName = "customer_reviews";
-        break;
-      case "hero":
-      case "images":
-      default:
-        bucketName = "images";
-        break;
-    }
+    // Validate category and construct file path
+    const validCategories = ["hero", "gallery", "reviews", "icons"];
+    const folderCategory = validCategories.includes(category.toLowerCase())
+      ? category.toLowerCase()
+      : "gallery";
+
+    const filePath = `${folderCategory}/${fileName}`;
 
     // Delete from Supabase Storage
     const { error } = await supabase.storage
-      .from(bucketName)
-      .remove([fileName]);
+      .from("media_assets")
+      .remove([filePath]);
 
     if (error) {
       console.error("Supabase delete error:", error);
@@ -165,7 +156,10 @@ export async function deleteImageFromSupabase(
       };
     }
 
-    console.log(`✅ Image deleted successfully from ${bucketName}:`, fileName);
+    console.log(
+      `✅ Image deleted successfully from media_assets/${folderCategory}:`,
+      fileName,
+    );
 
     return {
       success: true,
@@ -178,6 +172,67 @@ export async function deleteImageFromSupabase(
         error instanceof Error
           ? error.message
           : "Unknown delete error occurred.",
+    };
+  }
+}
+
+/**
+ * List all images in a specific category folder
+ * @param category - The category folder to list ('hero', 'gallery', 'reviews', 'icons')
+ * @returns Promise with list of image URLs
+ */
+export async function listImagesInCategory(
+  category: string = "gallery",
+): Promise<{ success: boolean; images?: string[]; error?: string }> {
+  try {
+    const validCategories = ["hero", "gallery", "reviews", "icons"];
+    const folderCategory = validCategories.includes(category.toLowerCase())
+      ? category.toLowerCase()
+      : "gallery";
+
+    const { data, error } = await supabase.storage
+      .from("media_assets")
+      .list(folderCategory, {
+        limit: 100,
+        sortBy: { column: "created_at", order: "desc" },
+      });
+
+    if (error) {
+      return {
+        success: false,
+        error: `Failed to list images: ${error.message}`,
+      };
+    }
+
+    if (!data) {
+      return {
+        success: true,
+        images: [],
+      };
+    }
+
+    // Generate public URLs for all images
+    const images = data
+      .filter((file) => file.name && !file.name.includes("/")) // Only files, not folders
+      .map((file) => {
+        const { data: urlData } = supabase.storage
+          .from("media_assets")
+          .getPublicUrl(`${folderCategory}/${file.name}`);
+        return urlData.publicUrl;
+      })
+      .filter(Boolean);
+
+    return {
+      success: true,
+      images,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      error:
+        error instanceof Error
+          ? error.message
+          : "Unknown error occurred while listing images.",
     };
   }
 }

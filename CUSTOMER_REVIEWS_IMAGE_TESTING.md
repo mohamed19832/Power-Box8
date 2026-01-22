@@ -26,11 +26,11 @@ Ensure these are set in your environment:
 
 ## 🧪 Testing Checklist
 
-### Admin Panel Testing (`/admin/testimonials`)
+### Admin Panel Testing (`/admin/customer-reviews`)
 
 #### Image Upload Testing
 
-- [ ] **Access Admin Panel**: Go to `/admin/testimonials`
+- [ ] **Access Admin Panel**: Go to `/admin/customer-reviews`
 - [ ] **See 6 Review Cards**: Each card should have an image upload section
 - [ ] **Upload Image for Review 1**:
   - Click "Upload Image" button
@@ -52,7 +52,7 @@ Ensure these are set in your environment:
 
 - [ ] **Save Changes**: Click "Save Changes" button
 - [ ] **Success Notification**: Should see "Customer Reviews section saved" message
-- [ ] **Reload Admin Page**: Refresh `/admin/testimonials`
+- [ ] **Reload Admin Page**: Refresh `/admin/customer-reviews`
 - [ ] ✅ **Success**: All uploaded images should still be visible
 - [ ] **Edit Other Fields**: Change review text, name, rating
 - [ ] **Save Again**: Images should persist with other changes

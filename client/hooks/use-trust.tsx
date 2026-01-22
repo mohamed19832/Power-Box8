@@ -8,27 +8,26 @@ import {
 import { supabase } from "@/lib/supabaseClient";
 import { logDatabaseError } from "@/lib/error-handler";
 
-interface SellerInfo {
-  name: string;
-  rating: number;
-  reviews_count: number;
+interface TrustElement {
+  title: string;
+  description: string;
+  icon: string;
+  rating?: number;
+  reviews_count?: number;
+  link?: string;
 }
 
-interface WalmartInfo {
-  text: string;
-  subtext: string;
-}
-
-interface GuaranteeInfo {
-  text: string;
-  subtext: string;
+interface Guarantee {
+  title: string;
+  description: string;
+  icon: string;
 }
 
 interface TrustData {
-  title: string;
-  seller_info: SellerInfo;
-  walmart_info: WalmartInfo;
-  guarantee: GuaranteeInfo;
+  section_title: string;
+  trust_elements: TrustElement[];
+  guarantees: Guarantee[];
+  certifications: any[];
 }
 
 interface TrustContextType {
@@ -38,56 +37,54 @@ interface TrustContextType {
 }
 
 const defaultTrustData: TrustData = {
-  title: "Why Trust Us",
-  seller_info: {
-    name: "Pro Seller",
-    rating: 4.75,
-    reviews_count: 570,
-  },
-  walmart_info: {
-    text: "Official Walmart Seller",
-    subtext: "Secure checkout and fast delivery",
-  },
-  guarantee: {
-    text: "Free 90-Day Returns",
-    subtext: "Shop with confidence - easy returns",
-  },
+  section_title: "Why Trust Us",
+  trust_elements: [
+    {
+      title: "Pro Seller",
+      description: "4.75 star rating with 570+ reviews",
+      icon: "Star",
+      rating: 4.75,
+      reviews_count: 570,
+    },
+    {
+      title: "Official Walmart Seller",
+      description: "Secure checkout and fast delivery",
+      icon: "BadgeCheck",
+      link: "https://walmart.com",
+    },
+  ],
+  guarantees: [
+    {
+      title: "Free 90-Day Returns",
+      description: "Shop with confidence - easy returns",
+      icon: "Shield",
+    },
+    {
+      title: "Satisfaction Guaranteed",
+      description: "100% money back guarantee",
+      icon: "CheckCircle",
+    },
+  ],
+  certifications: [],
 };
 
 // Safe merge function that preserves nested object structure
-function safelyMergeTrustData(
-  defaultData: TrustData,
-  contentData: any,
-): TrustData {
-  if (!contentData || typeof contentData !== "object") {
+function safelyMergeTrustData(defaultData: TrustData, dbData: any): TrustData {
+  if (!dbData || typeof dbData !== "object") {
     return defaultData;
   }
 
   return {
-    title:
-      typeof contentData.title === "string"
-        ? contentData.title
-        : defaultData.title,
-    seller_info: {
-      name: contentData.seller_info?.name ?? defaultData.seller_info.name,
-      rating:
-        typeof contentData.seller_info?.rating === "number"
-          ? contentData.seller_info.rating
-          : defaultData.seller_info.rating,
-      reviews_count:
-        typeof contentData.seller_info?.reviews_count === "number"
-          ? contentData.seller_info.reviews_count
-          : defaultData.seller_info.reviews_count,
-    },
-    walmart_info: {
-      text: contentData.walmart_info?.text ?? defaultData.walmart_info.text,
-      subtext:
-        contentData.walmart_info?.subtext ?? defaultData.walmart_info.subtext,
-    },
-    guarantee: {
-      text: contentData.guarantee?.text ?? defaultData.guarantee.text,
-      subtext: contentData.guarantee?.subtext ?? defaultData.guarantee.subtext,
-    },
+    section_title: dbData.section_title || defaultData.section_title,
+    trust_elements: Array.isArray(dbData.trust_elements)
+      ? dbData.trust_elements
+      : defaultData.trust_elements,
+    guarantees: Array.isArray(dbData.guarantees)
+      ? dbData.guarantees
+      : defaultData.guarantees,
+    certifications: Array.isArray(dbData.certifications)
+      ? dbData.certifications
+      : defaultData.certifications,
   };
 }
 
@@ -110,19 +107,19 @@ export function TrustProvider({ children }: { children: ReactNode }) {
         } else {
           logDatabaseError("Error loading trust data", error);
         }
-        // Always ensure we have valid data
         setTrustData(defaultTrustData);
         return;
       }
 
-      if (data && data.content) {
-        // Use safe merge instead of shallow spread
-        const mergedData = safelyMergeTrustData(defaultTrustData, data.content);
-        setTrustData(mergedData);
+      if (data) {
+        // Map database data to our interface
+        const mappedData = safelyMergeTrustData(defaultTrustData, data);
+        setTrustData(mappedData);
       } else {
         setTrustData(defaultTrustData);
       }
     } catch (error) {
+      logDatabaseError("Catch block - trust data error", error);
       console.info("Using default trust data due to database connection issue");
       setTrustData(defaultTrustData);
     } finally {
@@ -132,24 +129,18 @@ export function TrustProvider({ children }: { children: ReactNode }) {
 
   const updateTrustData = (newData: Partial<TrustData>) => {
     setTrustData((prev) => {
-      // Safe update that preserves nested structure
+      // Safe update that preserves structure
       return {
-        title: newData.title ?? prev.title,
-        seller_info: {
-          name: newData.seller_info?.name ?? prev.seller_info.name,
-          rating: newData.seller_info?.rating ?? prev.seller_info.rating,
-          reviews_count:
-            newData.seller_info?.reviews_count ??
-            prev.seller_info.reviews_count,
-        },
-        walmart_info: {
-          text: newData.walmart_info?.text ?? prev.walmart_info.text,
-          subtext: newData.walmart_info?.subtext ?? prev.walmart_info.subtext,
-        },
-        guarantee: {
-          text: newData.guarantee?.text ?? prev.guarantee.text,
-          subtext: newData.guarantee?.subtext ?? prev.guarantee.subtext,
-        },
+        section_title: newData.section_title ?? prev.section_title,
+        trust_elements: Array.isArray(newData.trust_elements)
+          ? newData.trust_elements
+          : prev.trust_elements,
+        guarantees: Array.isArray(newData.guarantees)
+          ? newData.guarantees
+          : prev.guarantees,
+        certifications: Array.isArray(newData.certifications)
+          ? newData.certifications
+          : prev.certifications,
       };
     });
   };
@@ -169,12 +160,12 @@ export function TrustProvider({ children }: { children: ReactNode }) {
         },
         (payload) => {
           console.log("Trust section updated:", payload);
-          if (payload.new && payload.new.content) {
-            const mergedData = safelyMergeTrustData(
+          if (payload.new) {
+            const mappedData = safelyMergeTrustData(
               defaultTrustData,
-              payload.new.content,
+              payload.new,
             );
-            setTrustData(mergedData);
+            setTrustData(mappedData);
           }
         },
       )

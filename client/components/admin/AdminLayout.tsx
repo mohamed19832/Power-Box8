@@ -62,9 +62,9 @@ const adminSections = [
     color: "text-green-600",
   },
   {
-    id: "testimonials",
+    id: "customer-reviews",
     label: "Customer Reviews",
-    path: "/admin/testimonials",
+    path: "/admin/customer-reviews",
     icon: MessageSquare,
     color: "text-indigo-600",
   },
@@ -102,6 +102,13 @@ const adminSections = [
     path: "/admin/supabase-setup",
     icon: Database,
     color: "text-emerald-600",
+  },
+  {
+    id: "database-diagnostics",
+    label: "Database Diagnostics",
+    path: "/admin/database-diagnostics",
+    icon: Settings,
+    color: "text-red-600",
   },
 ];
 

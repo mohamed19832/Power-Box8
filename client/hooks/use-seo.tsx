@@ -7,7 +7,7 @@ import {
 } from "react";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { supabase } from "@/lib/supabaseClient";
-import { logError } from "@/lib/error-utils";
+import { logDatabaseError } from "@/lib/error-handler";
 
 interface SEOData {
   meta_title: string;
@@ -16,8 +16,14 @@ interface SEOData {
   og_title: string;
   og_description: string;
   og_image: string;
+  og_url: string;
+  twitter_card: string;
+  twitter_title: string;
+  twitter_description: string;
+  twitter_image: string;
   canonical_url: string;
-  facebook_pixel_id: string;
+  robots: string;
+  schema_markup: any;
 }
 
 interface SEOContextType {
@@ -38,8 +44,35 @@ const defaultSEOData: SEOData = {
     "Amazing variety of snacks! Perfect for office teams, college students, and gifts. Fresh & high-quality snacks with fast delivery.",
   og_image:
     "https://cdn.builder.io/api/v1/image/assets%2F84282e2d620247d2b8d8845fda2c790e%2F79d471e5bc56457eb2c3b1c3eb6586ae?format=webp&width=1200",
+  og_url: "",
+  twitter_card: "summary_large_image",
+  twitter_title: "Nutritious Snack Box - 42 Premium Snacks",
+  twitter_description:
+    "Amazing variety of snacks! Perfect for office teams, college students, and gifts.",
+  twitter_image:
+    "https://cdn.builder.io/api/v1/image/assets%2F84282e2d620247d2b8d8845fda2c790e%2F79d471e5bc56457eb2c3b1c3eb6586ae?format=webp&width=1200",
   canonical_url: "",
-  facebook_pixel_id: "",
+  robots: "index, follow",
+  schema_markup: {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    name: "Nutritious Snack Box with Breakfast Bars and Delicious Chips",
+    brand: { "@type": "Brand", name: "Gift-A-Snack" },
+    description:
+      "42-count nutritious snack box with breakfast bars and delicious chips",
+    sku: "GAS-42-NUTRITIOUS",
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "4.6",
+      reviewCount: "27",
+    },
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "USD",
+      price: "31.95",
+      availability: "https://schema.org/InStock",
+    },
+  },
 };
 
 const SEOContext = createContext<SEOContextType | undefined>(undefined);
@@ -59,16 +92,40 @@ export function SEOProvider({ children }: { children: ReactNode }) {
         if (error.code === "PGRST116" || error.code === "42P01") {
           console.info("SEO settings table not found, using default data");
         } else {
-          logError("Error loading SEO data:", error);
+          logDatabaseError("Error loading SEO data", error);
         }
+        setSeoData(defaultSEOData);
         return;
       }
 
-      if (data && data.content) {
-        setSeoData({ ...defaultSEOData, ...data.content });
+      if (data) {
+        // Map database data to our interface
+        const mappedData: SEOData = {
+          meta_title: data.meta_title || defaultSEOData.meta_title,
+          meta_description:
+            data.meta_description || defaultSEOData.meta_description,
+          meta_keywords: data.meta_keywords || defaultSEOData.meta_keywords,
+          og_title: data.og_title || defaultSEOData.og_title,
+          og_description: data.og_description || defaultSEOData.og_description,
+          og_image: data.og_image || defaultSEOData.og_image,
+          og_url: data.og_url || defaultSEOData.og_url,
+          twitter_card: data.twitter_card || defaultSEOData.twitter_card,
+          twitter_title: data.twitter_title || defaultSEOData.twitter_title,
+          twitter_description:
+            data.twitter_description || defaultSEOData.twitter_description,
+          twitter_image: data.twitter_image || defaultSEOData.twitter_image,
+          canonical_url: data.canonical_url || defaultSEOData.canonical_url,
+          robots: data.robots || defaultSEOData.robots,
+          schema_markup: data.schema_markup || defaultSEOData.schema_markup,
+        };
+        setSeoData(mappedData);
+      } else {
+        setSeoData(defaultSEOData);
       }
     } catch (error) {
+      logDatabaseError("Catch block - SEO data error", error);
       console.info("Using default SEO data due to database connection issue");
+      setSeoData(defaultSEOData);
     } finally {
       setIsLoading(false);
     }
@@ -93,8 +150,28 @@ export function SEOProvider({ children }: { children: ReactNode }) {
         },
         (payload) => {
           console.log("SEO settings updated:", payload);
-          if (payload.new && payload.new.content) {
-            setSeoData({ ...defaultSEOData, ...payload.new.content });
+          if (payload.new) {
+            const data = payload.new;
+            const mappedData: SEOData = {
+              meta_title: data.meta_title || defaultSEOData.meta_title,
+              meta_description:
+                data.meta_description || defaultSEOData.meta_description,
+              meta_keywords: data.meta_keywords || defaultSEOData.meta_keywords,
+              og_title: data.og_title || defaultSEOData.og_title,
+              og_description:
+                data.og_description || defaultSEOData.og_description,
+              og_image: data.og_image || defaultSEOData.og_image,
+              og_url: data.og_url || defaultSEOData.og_url,
+              twitter_card: data.twitter_card || defaultSEOData.twitter_card,
+              twitter_title: data.twitter_title || defaultSEOData.twitter_title,
+              twitter_description:
+                data.twitter_description || defaultSEOData.twitter_description,
+              twitter_image: data.twitter_image || defaultSEOData.twitter_image,
+              canonical_url: data.canonical_url || defaultSEOData.canonical_url,
+              robots: data.robots || defaultSEOData.robots,
+              schema_markup: data.schema_markup || defaultSEOData.schema_markup,
+            };
+            setSeoData(mappedData);
           }
         },
       )
@@ -106,39 +183,6 @@ export function SEOProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // Facebook Pixel injection
-  useEffect(() => {
-    if (seoData.facebook_pixel_id) {
-      // Remove existing pixel script if any
-      const existingScript = document.getElementById("facebook-pixel");
-      if (existingScript) {
-        existingScript.remove();
-      }
-
-      // Inject Facebook Pixel script
-      const script = document.createElement("script");
-      script.id = "facebook-pixel";
-      script.innerHTML = `
-        !function(f,b,e,v,n,t,s)
-        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-        n.queue=[];t=b.createElement(e);t.async=!0;
-        t.src=v;s=b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t,s)}(window, document,'script',
-        'https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init', '${seoData.facebook_pixel_id}');
-        fbq('track', 'PageView');
-      `;
-      document.head.appendChild(script);
-
-      // Add noscript fallback
-      const noscript = document.createElement("noscript");
-      noscript.innerHTML = `<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=${seoData.facebook_pixel_id}&ev=PageView&noscript=1" />`;
-      document.head.appendChild(noscript);
-    }
-  }, [seoData.facebook_pixel_id]);
-
   return (
     <HelmetProvider>
       <SEOContext.Provider value={{ seoData, updateSEOData, isLoading }}>
@@ -147,18 +191,25 @@ export function SEOProvider({ children }: { children: ReactNode }) {
           <title>{seoData.meta_title}</title>
           <meta name="description" content={seoData.meta_description} />
           <meta name="keywords" content={seoData.meta_keywords} />
+          <meta name="robots" content={seoData.robots} />
 
           {/* Open Graph Tags */}
           <meta property="og:title" content={seoData.og_title} />
           <meta property="og:description" content={seoData.og_description} />
           <meta property="og:image" content={seoData.og_image} />
           <meta property="og:type" content="website" />
+          {seoData.og_url && (
+            <meta property="og:url" content={seoData.og_url} />
+          )}
 
           {/* Twitter Card Tags */}
-          <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:title" content={seoData.og_title} />
-          <meta name="twitter:description" content={seoData.og_description} />
-          <meta name="twitter:image" content={seoData.og_image} />
+          <meta name="twitter:card" content={seoData.twitter_card} />
+          <meta name="twitter:title" content={seoData.twitter_title} />
+          <meta
+            name="twitter:description"
+            content={seoData.twitter_description}
+          />
+          <meta name="twitter:image" content={seoData.twitter_image} />
 
           {/* Canonical URL */}
           {seoData.canonical_url && (
@@ -166,7 +217,6 @@ export function SEOProvider({ children }: { children: ReactNode }) {
           )}
 
           {/* Additional SEO Tags */}
-          <meta name="robots" content="index, follow" />
           <meta
             name="viewport"
             content="width=device-width, initial-scale=1.0"
@@ -187,23 +237,13 @@ export function useSEO() {
   return context;
 }
 
-// Hook for tracking events (can be expanded for other tracking platforms)
+// Hook for tracking events (placeholder for future tracking platforms)
 export function useTracking() {
   const { seoData } = useSEO();
 
   const trackEvent = (eventName: string, parameters?: any) => {
-    // Facebook Pixel tracking
-    if (
-      seoData.facebook_pixel_id &&
-      typeof window !== "undefined" &&
-      (window as any).fbq
-    ) {
-      (window as any).fbq("track", eventName, parameters);
-    }
-
-    // Add other tracking platforms here in the future
-    // Google Analytics: gtag('event', eventName, parameters);
-    // TikTok Pixel: ttq.track(eventName, parameters);
+    // Future: Add tracking platform integrations here
+    console.log(`Track event: ${eventName}`, parameters);
   };
 
   const trackPurchase = (value: number, currency: string = "USD") => {

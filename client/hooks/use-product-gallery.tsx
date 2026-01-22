@@ -12,10 +12,12 @@ interface GalleryImage {
   url: string;
   title: string;
   alt: string;
+  caption?: string;
 }
 
 interface ProductGalleryData {
-  title: string;
+  section_title: string;
+  description: string;
   images: GalleryImage[];
 }
 
@@ -26,45 +28,29 @@ interface ProductGalleryContextType {
 }
 
 const defaultProductGalleryData: ProductGalleryData = {
-  title: "See What's Inside Your Box",
+  section_title: "See What's Inside Your Box",
+  description: "Explore our carefully curated collection of nutritious snacks",
   images: [
     {
       url: "https://cdn.builder.io/api/v1/image/assets%2F84282e2d620247d2b8d8845fda2c790e%2F79d471e5bc56457eb2c3b1c3eb6586ae?format=webp&width=800",
       title: "Complete Collection",
       alt: "Nutritious Snack Box with Breakfast Bars and Delicious Chips - 42 Count",
+      caption: "Full snack box overview",
     },
     {
       url: "https://cdn.builder.io/api/v1/image/assets%2F84282e2d620247d2b8d8845fda2c790e%2F05b5599b733643de9ed02db80950feb9?format=webp&width=800",
       title: "Inside View",
       alt: "Inside view of snack box",
+      caption: "Individual snack packages",
     },
     {
       url: "https://cdn.builder.io/api/v1/image/assets%2F84282e2d620247d2b8d8845fda2c790e%2Fec2c685b6b9d438f97083ea2cdb4458b?format=webp&width=800",
       title: "Beautiful Packaging",
       alt: "Outside box view",
+      caption: "Premium packaging design",
     },
   ],
 };
-
-// Safe merge function that preserves structure
-function safelyMergeGalleryData(
-  defaultData: ProductGalleryData,
-  contentData: any,
-): ProductGalleryData {
-  if (!contentData || typeof contentData !== "object") {
-    return defaultData;
-  }
-
-  return {
-    title:
-      typeof contentData.title === "string"
-        ? contentData.title
-        : defaultData.title,
-    images: Array.isArray(contentData.images)
-      ? contentData.images
-      : defaultData.images,
-  };
-}
 
 const ProductGalleryContext = createContext<
   ProductGalleryContextType | undefined
@@ -88,22 +74,27 @@ export function ProductGalleryProvider({ children }: { children: ReactNode }) {
         } else {
           logDatabaseError("Error loading product gallery data", error);
         }
-        // Always ensure we have valid data
         setProductGalleryData(defaultProductGalleryData);
         return;
       }
 
-      if (data && data.content) {
-        // Use safe merge instead of shallow spread
-        const mergedData = safelyMergeGalleryData(
-          defaultProductGalleryData,
-          data.content,
-        );
-        setProductGalleryData(mergedData);
+      if (data) {
+        // Map database data to our interface
+        const mappedData: ProductGalleryData = {
+          section_title:
+            data.section_title || defaultProductGalleryData.section_title,
+          description:
+            data.description || defaultProductGalleryData.description,
+          images: Array.isArray(data.images)
+            ? data.images
+            : defaultProductGalleryData.images,
+        };
+        setProductGalleryData(mappedData);
       } else {
         setProductGalleryData(defaultProductGalleryData);
       }
     } catch (error) {
+      logDatabaseError("Catch block - product gallery error", error);
       console.info(
         "Using default product gallery data due to database connection issue",
       );
@@ -117,7 +108,8 @@ export function ProductGalleryProvider({ children }: { children: ReactNode }) {
     setProductGalleryData((prev) => {
       // Safe update that preserves structure
       return {
-        title: newData.title ?? prev.title,
+        section_title: newData.section_title ?? prev.section_title,
+        description: newData.description ?? prev.description,
         images: Array.isArray(newData.images) ? newData.images : prev.images,
       };
     });
@@ -138,12 +130,18 @@ export function ProductGalleryProvider({ children }: { children: ReactNode }) {
         },
         (payload) => {
           console.log("Product gallery updated:", payload);
-          if (payload.new && payload.new.content) {
-            const mergedData = safelyMergeGalleryData(
-              defaultProductGalleryData,
-              payload.new.content,
-            );
-            setProductGalleryData(mergedData);
+          if (payload.new) {
+            const data = payload.new;
+            const mappedData: ProductGalleryData = {
+              section_title:
+                data.section_title || defaultProductGalleryData.section_title,
+              description:
+                data.description || defaultProductGalleryData.description,
+              images: Array.isArray(data.images)
+                ? data.images
+                : defaultProductGalleryData.images,
+            };
+            setProductGalleryData(mappedData);
           }
         },
       )

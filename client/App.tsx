@@ -16,12 +16,13 @@ import Hero from "./pages/admin/Hero";
 import WhyChoose from "./pages/admin/WhyChoose";
 import Walmart from "./pages/admin/Walmart";
 import InsideBox from "./pages/admin/InsideBox";
-import Testimonials from "./pages/admin/Testimonials";
+import CustomerReviews from "./pages/admin/CustomerReviews";
 import OfferPricing from "./pages/admin/OfferPricing";
 import Footer from "./pages/admin/Footer";
 import SEO from "./pages/admin/SEO";
 import Popups from "./pages/admin/Popups";
 import { SupabaseSetupTest } from "./components/SupabaseSetupTest";
+import { DatabaseDiagnostics } from "./components/DatabaseDiagnostics";
 
 const queryClient = new QueryClient();
 
@@ -48,12 +49,16 @@ const App = () => (
                 <Route path="why-choose" element={<WhyChoose />} />
                 <Route path="walmart" element={<Walmart />} />
                 <Route path="inside-box" element={<InsideBox />} />
-                <Route path="testimonials" element={<Testimonials />} />
+                <Route path="customer-reviews" element={<CustomerReviews />} />
                 <Route path="offer-pricing" element={<OfferPricing />} />
                 <Route path="footer" element={<Footer />} />
                 <Route path="seo" element={<SEO />} />
                 <Route path="popups" element={<Popups />} />
                 <Route path="supabase-setup" element={<SupabaseSetupTest />} />
+                <Route
+                  path="database-diagnostics"
+                  element={<DatabaseDiagnostics />}
+                />
               </Route>
 
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

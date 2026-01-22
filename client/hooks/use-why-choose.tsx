@@ -6,19 +6,19 @@ import {
   ReactNode,
 } from "react";
 import { supabase } from "@/lib/supabaseClient";
-import { logError } from "@/lib/error-utils";
-import { useRealTimeSync } from "./use-data-sync";
+import { logDatabaseError } from "@/lib/error-handler";
 
-interface Benefit {
+interface WhyChooseFeature {
   title: string;
   description: string;
-  color: string;
+  icon: string;
   image: string;
+  color: string;
 }
 
 interface WhyChooseData {
-  title: string;
-  benefits: Benefit[];
+  section_title: string;
+  features: WhyChooseFeature[];
 }
 
 interface WhyChooseContextType {
@@ -28,51 +28,57 @@ interface WhyChooseContextType {
 }
 
 const defaultWhyChooseData: WhyChooseData = {
-  title: "Why Choose Our Nutritious Snack Box?",
-  benefits: [
+  section_title: "Why Choose Our Nutritious Snack Box?",
+  features: [
     {
       title: "Variety of Snacks",
       description:
         "Perfect mix of breakfast bars and savory snacks for any time of day",
-      color: "blue",
+      icon: "Package",
       image:
         "https://cdn.builder.io/api/v1/image/assets%2F79b7dfd5cb0f4ca0b96e836c27c6ef40%2F4d9abe9f679440fcb3470285697707f4?format=webp&width=800",
+      color: "blue",
     },
     {
       title: "High-End Packaging",
       description:
         "Attractive and professional packaging that makes a great impression",
-      color: "purple",
+      icon: "Gift",
       image:
         "https://cdn.builder.io/api/v1/image/assets%2F79b7dfd5cb0f4ca0b96e836c27c6ef40%2F6305c43f8b6449fc8926c50b002e25fe?format=webp&width=800",
+      color: "purple",
     },
     {
       title: "Grab-and-Go Convenience",
       description: "Individually packaged snacks perfect for busy lifestyles",
-      color: "green",
+      icon: "Zap",
       image:
         "https://cdn.builder.io/api/v1/image/assets%2F79b7dfd5cb0f4ca0b96e836c27c6ef40%2F26b950db7e9644baa7113c5a0046d0fa?format=webp&width=800",
+      color: "green",
     },
     {
       title: "Suitable for All Ages",
       description: "Perfect for adults, teens, and college students alike",
-      color: "orange",
+      icon: "Users",
       image:
         "https://cdn.builder.io/api/v1/image/assets%2F79b7dfd5cb0f4ca0b96e836c27c6ef40%2Fa7c068e933744309b8f41ed0726156a2?format=webp&width=800",
+      color: "orange",
     },
     {
       title: "Heartwarming Greeting Card",
       description: "Comes with a special greeting card to show you care",
-      color: "red",
+      icon: "Heart",
       image:
         "https://cdn.builder.io/api/v1/image/assets%2F79b7dfd5cb0f4ca0b96e836c27c6ef40%2F19d8d6717d2a4dc6b633c9494573527a?format=webp&width=800",
+      color: "red",
     },
     {
       title: "42 Count Value",
       description: "Generous quantity ensuring lasting satisfaction and value",
-      color: "indigo",
+      icon: "BadgeCheck",
       image:
         "https://cdn.builder.io/api/v1/image/assets%2F79b7dfd5cb0f4ca0b96e836c27c6ef40%2F74bff8b15ba640b1acf1428f6b9b71b9?format=webp&width=800",
+      color: "indigo",
     },
   ],
 };
@@ -99,25 +105,43 @@ export function WhyChooseProvider({ children }: { children: ReactNode }) {
             "Why choose section table not found, using default data",
           );
         } else {
-          logError("Error loading why choose data:", error);
+          logDatabaseError("Error loading why choose data", error);
         }
+        setWhyChooseData(defaultWhyChooseData);
         return;
       }
 
-      if (data && data.content) {
-        setWhyChooseData({ ...defaultWhyChooseData, ...data.content });
+      if (data) {
+        // Map database data to our interface
+        const mappedData: WhyChooseData = {
+          section_title:
+            data.section_title || defaultWhyChooseData.section_title,
+          features: Array.isArray(data.features)
+            ? data.features
+            : defaultWhyChooseData.features,
+        };
+        setWhyChooseData(mappedData);
+      } else {
+        setWhyChooseData(defaultWhyChooseData);
       }
     } catch (error) {
+      logDatabaseError("Catch block - why choose data error", error);
       console.info(
         "Using default why choose data due to database connection issue",
       );
+      setWhyChooseData(defaultWhyChooseData);
     } finally {
       setIsLoading(false);
     }
   };
 
   const updateWhyChooseData = (newData: Partial<WhyChooseData>) => {
-    setWhyChooseData((prev) => ({ ...prev, ...newData }));
+    setWhyChooseData((prev) => ({
+      section_title: newData.section_title ?? prev.section_title,
+      features: Array.isArray(newData.features)
+        ? newData.features
+        : prev.features,
+    }));
   };
 
   useEffect(() => {
@@ -135,11 +159,15 @@ export function WhyChooseProvider({ children }: { children: ReactNode }) {
         },
         (payload) => {
           console.log("Why choose section updated:", payload);
-          if (payload.new && payload.new.content) {
-            setWhyChooseData({
-              ...defaultWhyChooseData,
-              ...payload.new.content,
-            });
+          if (payload.new) {
+            const mappedData: WhyChooseData = {
+              section_title:
+                payload.new.section_title || defaultWhyChooseData.section_title,
+              features: Array.isArray(payload.new.features)
+                ? payload.new.features
+                : defaultWhyChooseData.features,
+            };
+            setWhyChooseData(mappedData);
           }
         },
       )

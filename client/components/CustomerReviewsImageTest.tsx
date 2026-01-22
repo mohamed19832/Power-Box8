@@ -146,7 +146,7 @@ export function CustomerReviewsImageTest() {
       addResult(
         "admin-access",
         "success",
-        "Admin panel accessible at /admin/testimonials",
+        "Admin panel accessible at /admin/customer-reviews",
       );
     } catch (e) {
       addResult("admin-access", "error", "Admin panel check failed");
@@ -263,7 +263,7 @@ export function CustomerReviewsImageTest() {
                   <code>customer-reviews-storage-setup.sql</code>
                 </li>
                 <li>
-                  Go to <code>/admin/testimonials</code> to upload images
+                  Go to <code>/admin/customer-reviews</code> to upload images
                 </li>
                 <li>Upload images for each of the 6 review cards</li>
                 <li>Save changes and verify images appear on main website</li>
@@ -278,7 +278,7 @@ export function CustomerReviewsImageTest() {
           <Button
             variant="outline"
             size="sm"
-            onClick={() => window.open("/admin/testimonials", "_blank")}
+            onClick={() => window.open("/admin/customer-reviews", "_blank")}
           >
             Open Admin Panel
           </Button>
